@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA / QC Reports — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Sources: QC repository, SAP quality records, stuffing inspection reports</div>
+          <h1>QA / QC Reports &amp; Stuffing Reports</h1>
+          <div class="sub">Current-order stuffing reports and CoA availability, plus a request flow for older QC documentation.</div>
+        </div>
+        <div class="actions"><a class="btn btn-primary" href="#req">Request historical QC document</a></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat green"><div class="lbl">Available Now</div><div class="val">3</div><div class="sub">New since last visit</div></div>
+        <div class="stat gold"><div class="lbl">In QC</div><div class="val">1</div><div class="sub">SO-2400203 batch testing</div></div>
+        <div class="stat"><div class="lbl">Open Requests</div><div class="val">1</div><div class="sub">Historical CoA pending</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>QC Documents for Current Orders</h3><span class="hint">WhatsApp alert sent when a document becomes available</span></div>
+        <div class="tablewrap"><table class="tbl">
+          <thead><tr><th>Document</th><th>Order</th><th>Batch</th><th>Status</th><th>Published</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>CoA — Acetic Acid Glacial 99.8%</b></td><td class="mono" style="font-size:12px"><a href="order-detail.html">SO-2400187</a></td><td class="mono" style="font-size:12px">AA-26-0781</td><td><span class="badge b-green">Available</span></td><td class="mono" style="font-size:12px">24 Jul 26</td><td><a class="btn btn-sm btn-outline" href="#">Download PDF</a></td></tr>
+            <tr><td><b>CoA — Acetic Acid Glacial 99.8%</b></td><td class="mono" style="font-size:12px"><a href="order-detail.html">SO-2400187</a></td><td class="mono" style="font-size:12px">AA-26-0782</td><td><span class="badge b-green">Available</span></td><td class="mono" style="font-size:12px">24 Jul 26</td><td><a class="btn btn-sm btn-outline" href="#">Download PDF</a></td></tr>
+            <tr><td><b>Container Stuffing Report + photos</b><div style="font-size:11.5px;color:var(--muted)">MSKU-4812990-1 · seal PSL-118842 · 14 photos</div></td><td class="mono" style="font-size:12px"><a href="order-detail.html">SO-2400187</a></td><td class="mono" style="font-size:12px">—</td><td><span class="badge b-green">Available</span></td><td class="mono" style="font-size:12px">25 Jul 26</td><td><a class="btn btn-sm btn-outline" href="#">Download ZIP</a></td></tr>
+            <tr><td><b>CoA — Caustic Soda Flakes 98%</b></td><td class="mono" style="font-size:12px"><a href="order-detail.html">SO-2400203</a></td><td class="mono" style="font-size:12px">CS-26-1140</td><td><span class="badge b-amber">QC in progress</span></td><td class="mono" style="font-size:12px">Expected 14 Aug</td><td><a class="btn btn-sm btn-outline" href="whatsapp.html">Notify me</a></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="grid2 section-gap">
+        <!-- Request older docs -->
+        <div class="card" id="req">
+          <div class="card-h"><h3>Request Older QC Documentation</h3><span class="hint">Routed to Quality team as a tracked request</span></div>
+          <div class="card-b">
+            <form action="pending-actions.html" onsubmit="return protoSubmit(this,'Request QCR-2400013 submitted to the Quality team — you will be notified here and on WhatsApp.')">
+              <div class="formgrid">
+                <div class="field"><label>Document type <span class="req">*</span></label>
+                  <select class="select"><option>CoA (historical batch)</option><option>Stuffing report (past shipment)</option><option>Quality inspection report</option><option>Other QC record</option></select></div>
+                <div class="field"><label>Related order / batch</label><input class="input" placeholder="e.g., SO-2400031 or batch AA-25-0912"></div>
+              </div>
+              <div class="field"><label>Details for the Quality team</label><textarea class="textarea" placeholder="Which shipment, which batch, and why you need the document (e.g., customer audit)…"></textarea></div>
+              <div style="display:flex;gap:10px;align-items:center">
+                <button class="btn btn-primary" type="submit">Submit request</button>
+                <span style="font-size:12px;color:var(--muted)">You'll get a reference number and status updates here and on WhatsApp.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <!-- Open request -->
+          <div class="card">
+            <div class="card-h"><h3>My QC Requests</h3></div>
+            <div class="tablewrap"><table class="tbl">
+              <thead><tr><th>Ref</th><th>Request</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="mono" style="font-size:12px">QCR-2400012</td><td>CoA for batch AA-25-0912 (customer audit)</td><td><span class="badge b-amber">With Quality team</span></td></tr>
+                <tr><td class="mono" style="font-size:12px">QCR-2400008</td><td>Stuffing photos — SO-2400121</td><td><span class="badge b-green">Delivered</span></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+          <div class="notice n-gold section-gap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+            <span><b>To confirm with Prakash Chemicals:</b> document source systems, current vs historical availability depth, approval before publication, and retention policy.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('qc','Documents & Quality','QA / QC Reports');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

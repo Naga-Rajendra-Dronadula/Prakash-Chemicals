@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WhatsApp Assistant — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Meta WhatsApp Cloud API via approved BSP · Template-based, consent-driven</div>
+          <h1>WhatsApp Assistant</h1>
+          <div class="sub">A service extension of the portal: proactive alerts, quick lookups and workflow prompts. Sensitive data and documents always route back to secure portal links.</div>
+        </div>
+        <div class="actions"><a class="btn btn-outline" href="profile.html">Manage consent</a></div>
+      </div>
+
+      <div class="grid2" style="grid-template-columns:1fr 1.2fr">
+        <!-- Phone demo -->
+        <div>
+          <div class="card" style="overflow:hidden">
+            <div style="background:var(--wa);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px">
+              <div style="width:34px;height:34px;border-radius:99px;background:#fff;padding:3px"><img src="assets/pcipl-mark.png" alt="Prakash Chemicals" style="width:100%;height:100%;object-fit:contain"></div>
+              <div><b>Prakash Chemicals</b> <span style="font-size:11px;opacity:.9">✓ Verified Business</span><div style="font-size:11px;opacity:.85">Official business account</div></div>
+            </div>
+            <div class="wa-shell wa-scroll" style="border-radius:0" id="wa-chat">
+              <div class="thread" id="wa-thread">
+                <div class="msg wa-msg-in"><div class="who" style="color:var(--wa)">Prakash Chemicals · Template</div>🚢 <b>Shipment update — SO-2400187</b><br>MV Green Horizon departed Mundra on 26 Jul. ETA Hamburg: <b>28 Aug 2026</b>.<a class="wa-btn" href="order-detail.html">📦 Track in portal</a><div class="when">26 Jul · 14:02</div></div>
+                <div class="msg wa-msg-out">order status SO-2400203<div class="when">04 Aug · 09:15</div></div>
+                <div class="msg wa-msg-in"><div class="who" style="color:var(--wa)">Prakash Chemicals · Bot</div><b>SO-2400203 — Caustic Soda Flakes 98%</b><br>Status: QC in progress 🧪<br>Expected CoA: 14 Aug · ETA: 09 Sep<a class="wa-btn" href="order-detail.html">View details securely</a><div class="when">04 Aug · 09:15</div></div>
+                <div class="msg wa-msg-in"><div class="who" style="color:var(--wa)">Prakash Chemicals · Template</div>📄 <b>Action needed: Draft BL approval</b><br>Draft BL for SO-2400187 awaits your review. Documentation cut-off: 05 Aug.<a class="wa-btn" href="bl-approval.html">🔐 Review &amp; approve in portal</a><div class="when">06 Aug · 08:00</div></div>
+                <div class="msg wa-msg-out">menu<div class="when">06 Aug · 08:12</div></div>
+                <div class="msg wa-msg-in"><div class="who" style="color:var(--wa)">Prakash Chemicals · Bot</div>How can I help today?<a class="wa-btn" href="order-detail.html">1️⃣ Order status</a><a class="wa-btn" href="documents.html">2️⃣ Request a document</a><a class="wa-btn" href="sample-request.html">3️⃣ Sample request</a><a class="wa-btn" href="financials.html">4️⃣ Invoice / payment info</a><a class="wa-btn" href="feedback.html">5️⃣ Feedback / complaint</a><a class="wa-btn" href="collaboration.html">6️⃣ Talk to my account team</a><div class="when">06 Aug · 08:12</div></div>
+              </div>
+            </div>
+            <div class="wa-composer">
+              <input id="wa-input" placeholder="Type a message (try: order status SO-2400214)" onkeydown="if(event.key==='Enter'){waSend();return false;}">
+              <button onclick="waSend()" title="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="m3 11 18-8-8 18-2-8Z"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Capabilities -->
+        <div>
+          <div class="card">
+            <div class="card-h"><h3>Channel Capabilities</h3></div>
+            <div class="tablewrap"><table class="tbl">
+              <thead><tr><th>Capability</th><th>Examples</th><th>Guardrail</th></tr></thead>
+              <tbody>
+                <tr><td><b>Notifications &amp; alerts</b></td><td>Order confirmations, shipment alerts, ETA updates, invoice due reminders, QC/CoA availability</td><td>Approved templates + opt-in only</td></tr>
+                <tr><td><b>Two-way lookups</b></td><td>Order status inquiry, document requests, recent order summary</td><td>Account-mapped phone numbers only</td></tr>
+                <tr><td><b>Workflow prompts</b></td><td>BL approval prompt, sample request via chat, feedback capture, escalation routing</td><td>Action completes on secure portal screen</td></tr>
+                <tr><td><b>Guided FAQs</b></td><td>Menu-based self-service, contact routing</td><td>Fallback to human via <a href="collaboration.html">Hub</a></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <div class="card section-gap">
+            <div class="card-h"><h3>Your WhatsApp Settings</h3><div class="right"><a class="btn btn-sm btn-outline" href="profile.html">Edit</a></div></div>
+            <div class="card-b">
+              <dl class="kv">
+                <dt>Registered number</dt><dd class="mono" style="font-size:12px">+49 •••• 8821 <span class="badge b-green">Verified</span></dd>
+                <dt>Consent status</dt><dd><span class="badge b-wa">Opted in</span> · 12 May 2026</dd>
+                <dt>Shipment alerts</dt><dd>On</dd>
+                <dt>Invoice reminders</dt><dd>On</dd>
+                <dt>QC document alerts</dt><dd>On</dd>
+                <dt>Workflow prompts</dt><dd>On (BL approval, sample)</dd>
+                <dt>Language</dt><dd>English (German available)</dd>
+              </dl>
+            </div>
+          </div>
+
+          <div class="stats section-gap" style="margin-bottom:0">
+            <div class="stat green"><div class="lbl">Support Calls</div><div class="val">-40%+</div><div class="sub">Order-status inquiries self-served</div></div>
+            <div class="stat gold"><div class="lbl">BL Approval Cycle</div><div class="val">Days → Hrs</div><div class="sub">One-tap prompt to secure approval</div></div>
+            <div class="stat"><div class="lbl">Payment Follow-up</div><div class="val">Improved DSO</div><div class="sub">Due-date reminders with secure links</div></div>
+          </div>
+
+          <div class="card card-dark section-gap"><div class="card-b">
+            <h3 style="margin:0 0 8px;font-size:14px">Security guardrails</h3>
+            <p style="margin:0;color:#9FB2C9;font-size:12.5px">Templates, consent and opt-out handling per Meta policy. No sensitive commercial data or documents inside chat — WhatsApp carries the alert, the <b style="color:#fff">portal carries the data</b> behind login. Every prompt links to an authenticated screen.</p>
+          </div></div>
+
+          <div class="notice n-gold section-gap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+            <span><b>To confirm with Prakash Chemicals:</b> BSP choice (Infobip / Gupshup / Twilio / 360dialog), verified number, consent policy, template categories, languages and monthly conversation volumes.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>
+Shell.init('whatsapp','Communication','WhatsApp Assistant');document.getElementById('foot').innerHTML=Shell.foot();
+
+const waChat=document.getElementById('wa-chat'), waThread=document.getElementById('wa-thread');
+waChat.scrollTop=waChat.scrollHeight; // open at the latest message, like a real chat
+
+function waAppend(dir, html){
+  const d=document.createElement('div');
+  d.className='msg '+(dir==='out'?'wa-msg-out':'wa-msg-in');
+  d.innerHTML=(dir==='in'?'<div class="who" style="color:var(--wa)">Prakash Chemicals · Bot</div>':'')+html+'<div class="when">Today · just now</div>';
+  waThread.appendChild(d);
+  waChat.scrollTop=waChat.scrollHeight;
+}
+function waSend(){
+  const inp=document.getElementById('wa-input');
+  const v=inp.value.trim(); if(!v) return;
+  waAppend('out', v.replace(/</g,'&lt;'));
+  inp.value='';
+  setTimeout(function(){
+    const q=v.toLowerCase();
+    if(q.includes('order') && q.includes('so-')){
+      const so=(v.match(/SO-\d+/i)||['SO-2400214'])[0].toUpperCase();
+      waAppend('in','<b>'+so+'</b><br>Status: Confirmed ✅<br>Production scheduled · ETA per order plan.<a class="wa-btn" href="order-detail.html">View details securely</a>');
+    } else if(q.includes('invoice')||q.includes('payment')){
+      waAppend('in','You have <b>5 open invoices</b> totalling € 182,400.<br>Next due: INV-90045121 on 14 Aug.<a class="wa-btn" href="financials.html">🔐 Open invoices in portal</a>');
+    } else if(q.includes('doc')||q.includes('coa')||q.includes('msds')||q.includes('tds')){
+      waAppend('in','Which document do you need? Latest available for you:<br>• CoA — Batch AA-26-0781<br>• Stuffing report — MSKU-4812990-1<a class="wa-btn" href="documents.html">🔐 Open Document Finder</a>');
+    } else if(q.includes('sample')){
+      waAppend('in','Sample <b>SR-2400031</b> (Sodium Benzoate FG) was delivered on 29 Jul. Your evaluation feedback is due 12 Aug.<a class="wa-btn" href="sample-request.html">Give feedback in portal</a>');
+    } else if(q.includes('menu')||q.includes('help')||q.includes('hi')||q.includes('hello')){
+      waAppend('in','How can I help today?<a class="wa-btn" href="order-detail.html">1️⃣ Order status</a><a class="wa-btn" href="documents.html">2️⃣ Request a document</a><a class="wa-btn" href="sample-request.html">3️⃣ Sample request</a><a class="wa-btn" href="financials.html">4️⃣ Invoice / payment info</a><a class="wa-btn" href="feedback.html">5️⃣ Feedback / complaint</a><a class="wa-btn" href="collaboration.html">6️⃣ Talk to my account team</a>');
+    } else {
+      waAppend('in','I can help with order status, documents, samples, invoices and feedback. Type <b>menu</b> to see the options, or continue in the secure portal.<a class="wa-btn" href="dashboard.html">🔐 Open portal</a>');
+    }
+  }, 500);
+}
+</script>
+</body>
+</html>

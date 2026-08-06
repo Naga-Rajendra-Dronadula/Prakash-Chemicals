@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Current Order Tracking — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Phase 1 Core · Source: SAP S/4HANA deliveries &amp; shipments</div>
+          <h1>Current Order Tracking</h1>
+          <div class="sub">All open orders — defined as open status or ETA within the agreed buffer window (customer-proposed: ETA + 21 days). Milestones refresh from SAP shipment events.</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-outline" href="recent-orders.html">Recent orders (history)</a>
+          <a class="btn btn-primary" href="whatsapp.html">Get updates on WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="card" style="margin-bottom:16px"><div class="card-b" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+        <div class="field" style="margin:0;min-width:220px;flex:1"><label>Search</label><input class="input" placeholder="Order no., product, PO reference…"></div>
+        <div class="field" style="margin:0"><label>Status</label><select class="select"><option>All statuses</option><option>Processing</option><option>Confirmed</option><option>QC In Progress</option><option>Awaiting BL Approval</option><option>In Transit</option><option>Arrived at Port</option></select></div>
+        <div class="field" style="margin:0"><label>ETA window</label><select class="select"><option>Next 90 days</option><option>Next 30 days</option><option>Next 60 days</option></select></div>
+        <div class="field" style="margin:0"><label>Destination</label><select class="select"><option>All ports</option><option>Hamburg</option><option>Rotterdam</option><option>Gdańsk</option></select></div>
+        <button class="btn btn-primary" onclick="toast('Filters applied (simulated) — 7 open orders shown.')">Apply</button>
+      </div></div>
+
+      <div class="card">
+        <div class="card-h"><h3>Open Orders (7)</h3><span class="hint">Last synced from SAP: today 09:42 CET</span>
+          <div class="right"><a class="btn btn-sm btn-outline" href="#">Export CSV</a></div></div>
+        <div class="tablewrap"><table class="tbl">
+          <thead><tr><th>Order No.</th><th>Your PO</th><th>Product</th><th class="num">Qty</th><th>Status</th><th>Milestone</th><th>ETA</th><th>Next Action</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><a class="rowlink" href="order-detail.html">SO-2400187</a></td><td class="mono" style="font-size:12px">PO-EU-5521</td>
+              <td>Acetic Acid Glacial 99.8%</td><td class="num">64 MT</td>
+              <td><span class="badge b-navy">In Transit</span></td>
+              <td>Vessel departed Mundra <div class="meter" style="margin-top:5px;width:120px"><span style="width:70%"></span></div></td>
+              <td class="mono" style="font-size:12px">28 Aug 2026</td>
+              <td><a class="btn btn-sm btn-red" href="bl-approval.html">Approve BL</a></td>
+            </tr>
+            <tr>
+              <td><a class="rowlink" href="order-detail.html">SO-2400203</a></td><td class="mono" style="font-size:12px">PO-EU-5544</td>
+              <td>Caustic Soda Flakes 98%</td><td class="num">96 MT</td>
+              <td><span class="badge b-amber">QC In Progress</span></td>
+              <td>Batch QC underway <div class="meter gold" style="margin-top:5px;width:120px"><span style="width:45%"></span></div></td>
+              <td class="mono" style="font-size:12px">09 Sep 2026</td>
+              <td><a class="btn btn-sm btn-outline" href="qc-reports.html">QC status</a></td>
+            </tr>
+            <tr>
+              <td><a class="rowlink" href="order-detail.html">SO-2400214</a></td><td class="mono" style="font-size:12px">PO-EU-5560</td>
+              <td>Soda Ash Dense</td><td class="num">120 MT</td>
+              <td><span class="badge b-green">Confirmed</span></td>
+              <td>Production scheduled <div class="meter green" style="margin-top:5px;width:120px"><span style="width:25%"></span></div></td>
+              <td class="mono" style="font-size:12px">21 Sep 2026</td>
+              <td><a class="btn btn-sm btn-outline" href="collaboration.html">Ask a question</a></td>
+            </tr>
+            <tr>
+              <td><a class="rowlink" href="order-detail.html">SO-2400219</a></td><td class="mono" style="font-size:12px">PO-EU-5567</td>
+              <td>Citric Acid Monohydrate</td><td class="num">40 MT</td>
+              <td><span class="badge b-slate">Processing</span></td>
+              <td>Order registered in SAP <div class="meter" style="margin-top:5px;width:120px"><span style="width:10%"></span></div></td>
+              <td class="mono" style="font-size:12px">30 Sep 2026</td>
+              <td><a class="btn btn-sm btn-outline" href="order-detail.html">View</a></td>
+            </tr>
+            <tr>
+              <td><a class="rowlink" href="order-detail.html">SO-2400162</a></td><td class="mono" style="font-size:12px">PO-EU-5498</td>
+              <td>Phosphoric Acid 85% Food Grade</td><td class="num">24 MT</td>
+              <td><span class="badge b-navy">Arrived at Port</span></td>
+              <td>Discharged — Hamburg <div class="meter" style="margin-top:5px;width:120px"><span style="width:90%"></span></div></td>
+              <td class="mono" style="font-size:12px">Arrived 02 Aug</td>
+              <td><a class="btn btn-sm btn-outline" href="documents.html">Shipping docs</a></td>
+            </tr>
+            <tr>
+              <td><a class="rowlink" href="order-detail.html">SO-2400225</a></td><td class="mono" style="font-size:12px">PO-EU-5581</td>
+              <td>Hydrogen Peroxide 50%</td><td class="num">32 MT</td>
+              <td><span class="badge b-amber">Awaiting BL Approval</span></td>
+              <td>Draft BL issued <div class="meter gold" style="margin-top:5px;width:120px"><span style="width:60%"></span></div></td>
+              <td class="mono" style="font-size:12px">18 Sep 2026</td>
+              <td><a class="btn btn-sm btn-primary" href="bl-approval.html">Review BL</a></td>
+            </tr>
+            <tr>
+              <td><a class="rowlink" href="order-detail.html">SO-2400231</a></td><td class="mono" style="font-size:12px">PO-EU-5590</td>
+              <td>Potassium Carbonate Tech</td><td class="num">18 MT</td>
+              <td><span class="badge b-green">Confirmed</span></td>
+              <td>Awaiting production slot <div class="meter green" style="margin-top:5px;width:120px"><span style="width:15%"></span></div></td>
+              <td class="mono" style="font-size:12px">05 Oct 2026</td>
+              <td><a class="btn btn-sm btn-outline" href="order-detail.html">View</a></td>
+            </tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="notice n-gold section-gap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+        <span><b>To confirm with Prakash Chemicals:</b> exact definition of “current order” (ETA + 21 days proposed), ETA source (SAP vs logistics provider), milestone list and refresh frequency. This screen assumes SAP shipment events plus approved logistics sources.</span>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('current-orders','Orders & Shipments','Current Orders');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inquiry / RFQ — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Phase depends on catalogue baseline · Creates SAP C4C ticket / opportunity</div>
+          <h1>Inquiry / RFQ</h1>
+          <div class="sub">Raise a structured inquiry from the product catalogue or a manual requirement. Each inquiry becomes a tracked internal follow-up with an owner and status.</div>
+        </div>
+        <div class="actions"><a class="btn btn-outline" href="catalogue.html">Browse catalogue first</a></div>
+      </div>
+
+      <div class="grid2" style="grid-template-columns:1.3fr 1fr">
+        <!-- New RFQ form -->
+        <div class="card">
+          <div class="card-h"><h3>New Inquiry / RFQ</h3><span class="hint">Ref will be generated on submit</span></div>
+          <div class="card-b">
+            <form action="pending-actions.html" onsubmit="return protoSubmit(this,'Inquiry submitted — reference RFQ-2600045 created in SAP C4C (simulated).')">
+              <div class="field"><label>Inquiry type <span class="req">*</span></label>
+                <select class="select"><option>Request for Quotation (RFQ)</option><option>Product availability inquiry</option><option>Technical / application question</option><option>New product requirement</option></select></div>
+              <div class="formgrid">
+                <div class="field"><label>Product <span class="req">*</span></label>
+                  <select class="select"><option>Acetic Acid Glacial 99.8% (from catalogue)</option><option>Caustic Soda Flakes 98%</option><option>Citric Acid Monohydrate FG</option><option>Phosphoric Acid 85% FG</option><option>Other / not in catalogue…</option></select>
+                  <div class="help">Coming from a product page? The product is pre-selected.</div></div>
+                <div class="field"><label>Grade</label><select class="select"><option>Food</option><option>Technical</option><option>Pharma</option></select></div>
+                <div class="field"><label>Quantity <span class="req">*</span></label><input class="input" value="64" type="number"></div>
+                <div class="field"><label>Unit</label><select class="select"><option>MT</option><option>KG</option><option>Drums</option><option>IBC</option></select></div>
+                <div class="field"><label>Delivery port / location <span class="req">*</span></label><input class="input" value="Hamburg, Germany"></div>
+                <div class="field"><label>Target delivery window</label><input class="input" type="month" value="2026-10"></div>
+                <div class="field"><label>Incoterms preference</label><select class="select"><option>CIF</option><option>FOB</option><option>DAP</option><option>EXW</option></select></div>
+                <div class="field"><label>Packaging preference</label><select class="select"><option>30 kg drums</option><option>IBC 1000 L</option><option>Bulk / ISO tank</option><option>25 kg bags</option></select></div>
+              </div>
+              <div class="field"><label>Requirement details</label><textarea class="textarea" placeholder="Specifications, target price expectations, frequency (spot / annual contract), compliance needs…"></textarea></div>
+              <div class="field"><label>Attachment</label><input class="input" type="file"><div class="help">Optional — your specification or tender document.</div></div>
+              <div style="display:flex;gap:10px;align-items:center">
+                <button class="btn btn-gold" type="submit">Submit inquiry</button>
+                <span style="font-size:12px;color:var(--muted)">Creates a C4C ticket; you'll receive the reference instantly.</span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <!-- My inquiries -->
+          <div class="card">
+            <div class="card-h"><h3>My Inquiries</h3></div>
+            <div class="tablewrap"><table class="tbl">
+              <thead><tr><th>Ref</th><th>Subject</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="mono" style="font-size:12px">RFQ-2600044</td><td>Citric Acid — 40 MT quarterly contract</td><td><span class="badge b-amber">Quote in preparation</span></td></tr>
+                <tr><td class="mono" style="font-size:12px">RFQ-2600038</td><td>Soda Ash Dense — Oct shipment</td><td><span class="badge b-green">Quoted 28 Jul</span></td></tr>
+                <tr><td class="mono" style="font-size:12px">INQ-2600031</td><td>Acetic Anhydride availability (EU)</td><td><span class="badge b-slate">Under regulatory review</span></td></tr>
+              </tbody>
+            </table></div>
+            <div class="card-b" style="border-top:1px solid var(--line)"><a href="collaboration.html?t=rfq" style="font-size:12.5px">Discuss an inquiry in the Collaboration Hub →</a></div>
+          </div>
+
+          <!-- How it works -->
+          <div class="card section-gap">
+            <div class="card-h"><h3>What happens after submit</h3></div>
+            <div class="card-b">
+              <div class="mstone done"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">Inquiry validated &amp; registered</div><div class="d">Structured ticket created in SAP C4C</div></div></div>
+              <div class="mstone done"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">Owner assigned</div><div class="d">Regional sales / international marketing</div></div></div>
+              <div class="mstone now"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">Quote / response prepared</div><div class="d">SLA to be confirmed with Prakash Chemicals</div></div></div>
+              <div class="mstone"><div class="rail"><div class="dot"></div></div><div class="body"><div class="t">You're notified</div><div class="d">Portal + optional WhatsApp alert with secure link</div></div></div>
+            </div>
+          </div>
+
+          <div class="notice n-gold section-gap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+            <span><b>To confirm with Prakash Chemicals:</b> whether RFQ creates a C4C ticket, opportunity or lead; mandatory fields; SLA and assignment logic. Direct order placement and customized pricing remain out of scope for this phase.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('inquiry','Products & Pre-Sales','Inquiry / RFQ');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

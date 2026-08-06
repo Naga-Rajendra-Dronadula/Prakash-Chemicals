@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invoices &amp; Payments — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Phase 1 · Source: SAP S/4HANA billing &amp; accounts receivable</div>
+          <h1>Invoices &amp; Payments</h1>
+          <div class="sub">Invoice visibility, dues and ageing, plus structured requests for Statement of Account and balance certification. No payment gateway in this phase.</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-outline" href="#soa">Request SOA</a>
+          <a class="btn btn-primary" href="#soa">Balance certification</a>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="lbl">Total Outstanding</div><div class="val">€ 182,400</div><div class="sub">5 open invoices</div></div>
+        <div class="stat green"><div class="lbl">Not Yet Due</div><div class="val">€ 135,500</div><div class="sub">3 invoices</div></div>
+        <div class="stat red"><div class="lbl">Overdue</div><div class="val">€ 46,900</div><div class="sub">2 invoices · oldest 24 days</div></div>
+        <div class="stat gold"><div class="lbl">Paid (90 days)</div><div class="val">€ 96,300</div><div class="sub">Avg payment 27 days</div></div>
+      </div>
+
+      <!-- Ageing -->
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-h"><h3>Ageing Overview</h3><span class="hint">Buckets to be confirmed with Prakash Chemicals Finance</span></div>
+        <div class="card-b" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+          <div><div class="mono" style="font-size:10px;letter-spacing:.1em;color:var(--muted)">NOT DUE</div><b>€ 135,500</b><div class="meter green" style="margin-top:6px"><span style="width:74%"></span></div></div>
+          <div><div class="mono" style="font-size:10px;letter-spacing:.1em;color:var(--muted)">1–15 DAYS</div><b>€ 0</b><div class="meter gold" style="margin-top:6px"><span style="width:0%"></span></div></div>
+          <div><div class="mono" style="font-size:10px;letter-spacing:.1em;color:var(--muted)">16–30 DAYS</div><b>€ 46,900</b><div class="meter gold" style="margin-top:6px"><span style="width:26%"></span></div></div>
+          <div><div class="mono" style="font-size:10px;letter-spacing:.1em;color:var(--muted)">30+ DAYS</div><b>€ 0</b><div class="meter red" style="margin-top:6px"><span style="width:0%"></span></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Open Invoices</h3>
+          <div class="right"><select class="select" style="width:auto;padding:6px 10px;font-size:12px"><option>All</option><option>Overdue only</option><option>Due this month</option></select>
+          <a class="btn btn-sm btn-outline" href="#">Export</a></div>
+        </div>
+        <div class="tablewrap"><table class="tbl">
+          <thead><tr><th>Invoice</th><th>Order</th><th>Issued</th><th>Due</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="mono" style="font-size:12px"><b>INV-90045121</b></td><td class="mono" style="font-size:12px"><a href="order-detail.html">SO-2400187</a></td><td class="mono" style="font-size:12px">28 Jul</td><td class="mono" style="font-size:12px">14 Aug</td><td class="num">€ 41,600</td><td><span class="badge b-amber">Due in 8d</span></td><td><a class="btn btn-sm btn-outline" href="documents.html">PDF</a> <a class="btn btn-sm btn-ghost" href="collaboration.html?t=inv">Query</a></td></tr>
+            <tr><td class="mono" style="font-size:12px"><b>INV-90044987</b></td><td class="mono" style="font-size:12px"><a href="recent-orders.html">SO-2400154</a></td><td class="mono" style="font-size:12px">20 Jun</td><td class="mono" style="font-size:12px">20 Jul</td><td class="num">€ 28,200</td><td><span class="badge b-red">Overdue 17d</span></td><td><a class="btn btn-sm btn-outline" href="documents.html">PDF</a> <a class="btn btn-sm btn-ghost" href="collaboration.html?t=inv">Query</a></td></tr>
+            <tr><td class="mono" style="font-size:12px"><b>INV-90044890</b></td><td class="mono" style="font-size:12px"><a href="recent-orders.html">SO-2400121</a></td><td class="mono" style="font-size:12px">12 Jun</td><td class="mono" style="font-size:12px">12 Jul</td><td class="num">€ 18,700</td><td><span class="badge b-red">Overdue 24d</span></td><td><a class="btn btn-sm btn-outline" href="documents.html">PDF</a> <a class="btn btn-sm btn-ghost" href="collaboration.html?t=inv">Query</a></td></tr>
+            <tr><td class="mono" style="font-size:12px"><b>INV-90045060</b></td><td class="mono" style="font-size:12px"><a href="recent-orders.html">SO-2400098</a></td><td class="mono" style="font-size:12px">15 Jul</td><td class="mono" style="font-size:12px">30 Aug</td><td class="num">€ 52,400</td><td><span class="badge b-green">Not due</span></td><td><a class="btn btn-sm btn-outline" href="documents.html">PDF</a></td></tr>
+            <tr><td class="mono" style="font-size:12px"><b>INV-90045104</b></td><td class="mono" style="font-size:12px"><a href="recent-orders.html">SO-2400076</a></td><td class="mono" style="font-size:12px">24 Jul</td><td class="mono" style="font-size:12px">07 Sep</td><td class="num">€ 41,500</td><td><span class="badge b-green">Not due</span></td><td><a class="btn btn-sm btn-outline" href="documents.html">PDF</a></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="grid2 section-gap" id="soa">
+        <!-- SOA request -->
+        <div class="card">
+          <div class="card-h"><h3>Request Statement of Account</h3><span class="hint">Creates a tracked Finance request</span></div>
+          <div class="card-b">
+            <form action="pending-actions.html" onsubmit="return protoSubmit(this,'SOA request submitted to Finance — the statement will appear in Document Finder (simulated).')">
+              <div class="formgrid">
+                <div class="field"><label>Period <span class="req">*</span></label><select class="select"><option>Current financial year</option><option>Last 6 months</option><option>Last 12 months</option><option>Custom range</option></select></div>
+                <div class="field"><label>Format</label><select class="select"><option>PDF</option><option>Excel</option></select></div>
+              </div>
+              <div class="field"><label>Notes to Finance team</label><input class="input" placeholder="Optional — e.g., needed for year-end reconciliation"></div>
+              <button class="btn btn-primary" type="submit">Submit SOA request</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Balance certification -->
+        <div class="card">
+          <div class="card-h"><h3>Request Balance Certification</h3><span class="hint">For audit confirmations</span></div>
+          <div class="card-b">
+            <form action="pending-actions.html" onsubmit="return protoSubmit(this,'Balance certification request BC-2600005 submitted (simulated).')">
+              <div class="formgrid">
+                <div class="field"><label>As-of date <span class="req">*</span></label><input class="input" type="date" value="2026-07-31"></div>
+                <div class="field"><label>Addressed to</label><input class="input" placeholder="e.g., Müller & Partner Auditors"></div>
+              </div>
+              <div class="field"><label>Purpose</label><select class="select"><option>Statutory audit confirmation</option><option>Internal reconciliation</option><option>Bank requirement</option></select></div>
+              <button class="btn btn-gold" type="submit">Submit certification request</button>
+            </form>
+            <div class="divider"></div>
+            <div style="font-size:12px;color:var(--muted)">Recent: <span class="mono" style="font-size:11px">BC-2600004</span> issued 15 Apr 2026 · <a href="documents.html">Download</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice n-gold section-gap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+        <span><b>To confirm with Prakash Chemicals:</b> which AR fields to expose, ageing buckets, PDF invoice source, and the SOA generation/approval process. WhatsApp sends due-date reminders and SOA-ready alerts with secure links back here.</span>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('financials','Finance','Invoices & Payments');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

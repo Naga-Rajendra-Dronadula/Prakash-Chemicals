@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Profile / KYC — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Source: SAP C4C account master + preference store</div>
+          <h1>My Profile / Customer KYC</h1>
+          <div class="sub">Account details from SAP C4C, your contacts, and notification preferences including WhatsApp consent. Field-level edit rules to be confirmed with Prakash Chemicals.</div>
+        </div>
+        <div class="actions"><a class="btn btn-primary" href="#" onclick="toast('Preferences saved (simulated) — changes to master data fields route for approval.');return false;">Save changes</a></div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <!-- Company -->
+          <div class="card">
+            <div class="card-h"><h3>Company Details</h3><span class="badge b-slate">Read-only from SAP C4C</span></div>
+            <div class="card-b">
+              <dl class="kv">
+                <dt>Legal name</dt><dd>ChemTrade Europe GmbH</dd>
+                <dt>Customer code</dt><dd class="mono" style="font-size:12px">CUST-100482</dd>
+                <dt>Registered address</dt><dd>Industriestraße 44, 40589 Düsseldorf, Germany</dd>
+                <dt>VAT / Tax ID</dt><dd class="mono" style="font-size:12px">DE 214 883 902</dd>
+                <dt>Industry segment</dt><dd>Chemicals Distribution · Food &amp; Beverage</dd>
+                <dt>Account manager</dt><dd>Ravi Mehta — Prakash Chemicals EU Desk</dd>
+                <dt>Payment terms</dt><dd>NET 30 · EUR</dd>
+                <dt>Linked accounts</dt><dd>ChemTrade Polska Sp. z o.o. <span class="mono" style="font-size:11px">(CUST-100513)</span></dd>
+              </dl>
+              <div class="notice n-navy" style="margin-top:12px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+                <span>Master data changes are <b>update requests</b>, not direct edits — they route to Prakash Chemicals master data team for approval. <a href="feedback.html">Request a correction</a>.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contacts -->
+          <div class="card section-gap">
+            <div class="card-h"><h3>Portal Users &amp; Contacts</h3><div class="right"><a class="btn btn-sm btn-outline" href="feedback.html">Request new user</a></div></div>
+            <div class="tablewrap"><table class="tbl">
+              <thead><tr><th>Name</th><th>Role</th><th>Access</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><b>Anna Kowalski</b> (you)</td><td>Supply Chain Manager</td><td>Full — orders, docs, approvals, finance</td><td><span class="badge b-green">Active</span></td></tr>
+                <tr><td>Jonas Weber</td><td>Import Desk</td><td>Orders, documents, BL approvals</td><td><span class="badge b-green">Active</span></td></tr>
+                <tr><td>Petra Lindt</td><td>Finance / AP</td><td>Invoices, SOA, balance certification</td><td><span class="badge b-green">Active</span></td></tr>
+                <tr><td>Marek Nowak</td><td>QC Lab</td><td>QC documents, sample feedback</td><td><span class="badge b-amber">Invitation sent</span></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <div>
+          <!-- Notification prefs -->
+          <div class="card">
+            <div class="card-h"><h3>Notification Preferences</h3><span class="badge b-amber">1 confirmation pending</span></div>
+            <div class="card-b">
+              <div class="tablewrap"><table class="tbl">
+                <thead><tr><th>Event</th><th>Portal</th><th>Email</th><th>WhatsApp</th></tr></thead>
+                <tbody>
+                  <tr><td>Order confirmation</td><td>✓</td><td>✓</td><td><input type="checkbox" checked></td></tr>
+                  <tr><td>Shipment milestones / ETA</td><td>✓</td><td>—</td><td><input type="checkbox" checked></td></tr>
+                  <tr><td>QC / CoA / stuffing availability</td><td>✓</td><td>✓</td><td><input type="checkbox" checked></td></tr>
+                  <tr><td>BL approval prompts</td><td>✓</td><td>✓</td><td><input type="checkbox" checked></td></tr>
+                  <tr><td>Invoice due reminders</td><td>✓</td><td>✓</td><td><input type="checkbox" checked></td></tr>
+                  <tr><td>Market / product updates</td><td>✓</td><td>—</td><td><input type="checkbox" checked></td></tr>
+                </tbody>
+              </table></div>
+            </div>
+          </div>
+
+          <!-- WhatsApp consent -->
+          <div class="card card-gold section-gap">
+            <div class="card-h"><h3>WhatsApp Consent</h3><span class="badge b-wa">Opted in</span></div>
+            <div class="card-b">
+              <dl class="kv">
+                <dt>Number</dt><dd class="mono" style="font-size:12px">+49 •••• 8821 <span class="badge b-green">Verified</span></dd>
+                <dt>Opt-in date</dt><dd>12 May 2026 · via portal</dd>
+                <dt>Language</dt><dd>English</dd>
+              </dl>
+              <div class="divider"></div>
+              <p style="font-size:12px;color:var(--muted);margin:0 0 10px">You can withdraw consent anytime; alerts stop immediately and history remains available in the portal. Templates follow Meta business policy.</p>
+              <div style="display:flex;gap:8px">
+                <a class="btn btn-sm btn-outline" href="whatsapp.html">Preview channel</a>
+                <a class="btn btn-sm btn-red" href="#" onclick="toast('Opt-out simulated — WhatsApp alerts would stop immediately; portal and email remain active.');return false;">Opt out</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Security -->
+          <div class="card section-gap">
+            <div class="card-h"><h3>Sign-in &amp; Security</h3></div>
+            <div class="card-b">
+              <dl class="kv">
+                <dt>Identity provider</dt><dd>SAP Cloud Identity (IAS)</dd>
+                <dt>Two-factor</dt><dd><span class="badge b-green">Enabled</span> · authenticator app</dd>
+                <dt>Last sign-in</dt><dd class="mono" style="font-size:12px">06 Aug 2026 · 08:05 CET · Düsseldorf</dd>
+              </dl>
+              <div class="divider"></div>
+              <a class="btn btn-sm btn-outline" href="index.html">Change password</a>
+            </div>
+          </div>
+
+          <div class="notice n-gold section-gap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+            <span><b>To confirm with Prakash Chemicals:</b> which fields are read-only vs update-requests, approval rules for customer data changes, and the user onboarding / role model.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('profile','Account','My Profile / KYC');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

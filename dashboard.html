@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Welcome back, Anna</div>
+          <h1>Customer Dashboard</h1>
+          <div class="sub">ChemTrade Europe GmbH · Live view aggregated from SAP S/4HANA, SAP C4C and portal workflows.</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-outline" href="documents.html">Find a document</a>
+          <a class="btn btn-gold" href="inquiry.html">New Inquiry / RFQ</a>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <a class="stat" href="current-orders.html" style="text-decoration:none;display:block">
+          <div class="lbl">Current Orders</div><div class="val">7</div><div class="sub">1 in transit · 1 arrived at port</div>
+        </a>
+        <a class="stat gold" href="pending-actions.html" style="text-decoration:none;display:block">
+          <div class="lbl">Pending Actions</div><div class="val">4</div><div class="sub">1 BL approval overdue</div>
+        </a>
+        <a class="stat red" href="financials.html" style="text-decoration:none;display:block">
+          <div class="lbl">Outstanding</div><div class="val">€ 182,400</div><div class="sub">€ 46,900 overdue &gt; 15 days</div>
+        </a>
+        <a class="stat green" href="qc-reports.html" style="text-decoration:none;display:block">
+          <div class="lbl">New QC Documents</div><div class="val">3</div><div class="sub">CoA + stuffing report available</div>
+        </a>
+      </div>
+
+      <div class="grid2">
+        <!-- Pending actions -->
+        <div class="card">
+          <div class="card-h"><h3>My Pending Actions</h3><div class="right"><a class="btn btn-sm btn-ghost" href="pending-actions.html">View all</a></div></div>
+          <div class="tablewrap"><table class="tbl">
+            <thead><tr><th>Action</th><th>Reference</th><th>Due</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><span class="badge b-red">BL APPROVAL</span> Draft BL review — MV Green Horizon</td>
+                <td class="mono" style="font-size:12px"><a href="order-detail.html">SO-2400187</a></td>
+                <td><span class="badge b-red">Overdue 1d</span></td>
+                <td><a class="btn btn-sm btn-primary" href="bl-approval.html">Review</a></td>
+              </tr>
+              <tr>
+                <td><span class="badge b-amber">SAMPLE</span> Feedback on sample SR-2400031</td>
+                <td class="mono" style="font-size:12px"><a href="sample-request.html">SR-2400031</a></td>
+                <td>12 Aug 2026</td>
+                <td><a class="btn btn-sm btn-outline" href="sample-request.html">Open</a></td>
+              </tr>
+              <tr>
+                <td><span class="badge b-navy">PAYMENT</span> Invoice INV-90045121 due</td>
+                <td class="mono" style="font-size:12px"><a href="financials.html">INV-90045121</a></td>
+                <td>14 Aug 2026</td>
+                <td><a class="btn btn-sm btn-outline" href="financials.html">View</a></td>
+              </tr>
+              <tr>
+                <td><span class="badge b-slate">PROFILE</span> Confirm WhatsApp opt-in preference</td>
+                <td class="mono" style="font-size:12px"><a href="profile.html">KYC</a></td>
+                <td>—</td>
+                <td><a class="btn btn-sm btn-outline" href="profile.html">Confirm</a></td>
+              </tr>
+            </tbody>
+          </table></div>
+        </div>
+
+        <!-- Current orders snapshot -->
+        <div class="card">
+          <div class="card-h"><h3>Current Orders</h3><span class="hint">Open status or ETA + buffer</span><div class="right"><a class="btn btn-sm btn-ghost" href="current-orders.html">View all</a></div></div>
+          <div class="tablewrap"><table class="tbl">
+            <thead><tr><th>Order</th><th>Product</th><th>Status</th><th>ETA</th></tr></thead>
+            <tbody>
+              <tr><td><a class="rowlink" href="order-detail.html">SO-2400187</a></td><td>Acetic Acid Glacial 99.8%</td><td><span class="badge b-navy">In Transit</span></td><td class="mono" style="font-size:12px">28 Aug</td></tr>
+              <tr><td><a class="rowlink" href="order-detail.html">SO-2400203</a></td><td>Caustic Soda Flakes 98%</td><td><span class="badge b-amber">QC In Progress</span></td><td class="mono" style="font-size:12px">09 Sep</td></tr>
+              <tr><td><a class="rowlink" href="order-detail.html">SO-2400214</a></td><td>Soda Ash Dense</td><td><span class="badge b-green">Confirmed</span></td><td class="mono" style="font-size:12px">21 Sep</td></tr>
+              <tr><td><a class="rowlink" href="order-detail.html">SO-2400219</a></td><td>Citric Acid Monohydrate</td><td><span class="badge b-slate">Processing</span></td><td class="mono" style="font-size:12px">30 Sep</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+
+      <div class="grid3 section-gap">
+        <!-- Finance snapshot -->
+        <div class="card">
+          <div class="card-h"><h3>Finance Snapshot</h3><div class="right"><a class="btn btn-sm btn-ghost" href="financials.html">Open</a></div></div>
+          <div class="card-b">
+            <dl class="kv">
+              <dt>Total outstanding</dt><dd>€ 182,400</dd>
+              <dt>Not yet due</dt><dd>€ 135,500</dd>
+              <dt>Overdue</dt><dd style="color:var(--red)">€ 46,900</dd>
+              <dt>Next due invoice</dt><dd><a href="financials.html">INV-90045121</a> · 14 Aug</dd>
+            </dl>
+            <div class="divider"></div>
+            <div style="display:flex;gap:8px">
+              <a class="btn btn-sm btn-outline" href="financials.html">Request SOA</a>
+              <a class="btn btn-sm btn-outline" href="financials.html">Balance certification</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Document alerts -->
+        <div class="card">
+          <div class="card-h"><h3>Document Alerts</h3><div class="right"><a class="btn btn-sm btn-ghost" href="documents.html">Finder</a></div></div>
+          <div class="card-b" style="display:flex;flex-direction:column;gap:10px">
+            <div class="flex items-start gap-2"><span class="badge b-green">NEW</span><div>CoA — Acetic Acid Glacial, Batch AA-26-0781 <div style="font-size:11.5px;color:var(--muted)">SO-2400187 · <a href="qc-reports.html">View in QC Reports</a></div></div></div>
+            <div class="flex items-start gap-2"><span class="badge b-green">NEW</span><div>Stuffing Report — Container MSKU-4812990-1 <div style="font-size:11.5px;color:var(--muted)">SO-2400187 · <a href="qc-reports.html">Download</a></div></div></div>
+            <div class="flex items-start gap-2"><span class="badge b-slate">UPD</span><div>MSDS revision 4.2 — Caustic Soda Flakes <div style="font-size:11.5px;color:var(--muted)"><a href="documents.html">Open in Document Finder</a></div></div></div>
+          </div>
+        </div>
+
+        <!-- Updates / market intelligence -->
+        <div class="card">
+          <div class="card-h"><h3>Updates for Your Segment</h3><div class="right"><a class="btn btn-sm btn-ghost" href="updates.html">All updates</a></div></div>
+          <div class="card-b" style="display:flex;flex-direction:column;gap:12px">
+            <div><span class="badge b-indigo">MARKET</span> <a href="updates.html" style="font-weight:600">EU REACH update: acetic acid derivatives</a><div style="font-size:11.5px;color:var(--muted)">Published 01 Aug · Chemicals Distribution — Europe</div></div>
+            <div><span class="badge b-gold">PRODUCT</span> <a href="updates.html" style="font-weight:600">New food-grade citric acid capacity from Q4</a><div style="font-size:11.5px;color:var(--muted)">Published 28 Jul · Food &amp; Beverage segment</div></div>
+            <div><span class="badge b-wa">WHATSAPP</span> <span style="font-weight:600">Alerts active for this account</span><div style="font-size:11.5px;color:var(--muted)"><a href="profile.html">Manage consent</a> · <a href="whatsapp.html">See channel demo</a></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Journey strip -->
+      <div class="card card-dark section-gap"><div class="card-b" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+        <div style="flex:1;min-width:260px">
+          <h3 style="margin:0 0 4px;font-size:15px">How this portal works</h3>
+          <p style="margin:0;color:#9FB2C9;font-size:12.5px">You act here or on WhatsApp → portal services call approved SAP APIs → SAP S/4HANA &amp; C4C stay the system of record → responses are filtered by your account authorization and fully audited.</p>
+        </div>
+        <div class="mono" style="display:flex;gap:10px;align-items:center;font-size:10.5px;letter-spacing:.06em;color:#D2A94F;flex-wrap:wrap">
+          <span style="border:1px solid rgba(210,169,79,.5);border-radius:6px;padding:5px 9px">PORTAL / WHATSAPP</span>→
+          <span style="border:1px solid rgba(210,169,79,.5);border-radius:6px;padding:5px 9px">CAP / NODE API</span>→
+          <span style="border:1px solid rgba(210,169,79,.5);border-radius:6px;padding:5px 9px">SAP INTEGRATION SUITE</span>→
+          <span style="border:1px solid rgba(210,169,79,.5);border-radius:6px;padding:5px 9px">S/4HANA · C4C</span>
+        </div>
+      </div></div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('dashboard','Overview','Dashboard');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

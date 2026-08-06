@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign In — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="protobar">Clickable Prototype · Requirement Understanding Companion · Ensetu Solutions for Prakash Chemicals</div>
+
+<div style="min-height:calc(100vh - 30px);display:flex;align-items:stretch">
+  <!-- Left brand panel -->
+  <div class="hidden lg:flex" style="width:44%;background:var(--navy-900);color:#DCE6F2;flex-direction:column;justify-content:space-between;padding:48px 52px">
+    <div>
+      <div class="flex items-center gap-3">
+        <div style="width:44px;height:44px;border-radius:10px;background:#fff;padding:4px"><img src="assets/pcipl-mark.png" alt="Prakash Chemicals" style="width:100%;height:100%;object-fit:contain"></div>
+        <div>
+          <div style="color:#fff;font-weight:600;font-size:17px">Prakash Chemicals International</div>
+          <div class="mono" style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dark)">Customer Portal · Since 1950 · 120+ Countries · Top-20 ICIS Distributor</div>
+        </div>
+      </div>
+      <div class="brandrule" style="margin-top:56px"></div>
+      <div class="mono" style="font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#7A8CA5;margin-top:12px">Redefining Chemical Excellence</div>
+      <h1 style="color:#fff;font-size:34px;line-height:1.25;margin-top:8px;font-weight:600">One secure window into your orders, shipments, documents and payments.</h1>
+      <p style="color:#9FB2C9;margin-top:14px;max-width:460px">SAP S/4HANA remains the system of record. This portal and its WhatsApp channel give you real-time visibility and structured workflows — no more chasing updates over email and calls.</p>
+      <div class="mt-10 space-y-3" style="max-width:440px">
+        <div class="flex gap-3 items-start"><span style="color:var(--gold-dark)">◆</span><span>Track current orders, shipment milestones and ETAs</span></div>
+        <div class="flex gap-3 items-start"><span style="color:var(--gold-dark)">◆</span><span>Download TDS, MSDS, CoA, stuffing reports and certifications</span></div>
+        <div class="flex gap-3 items-start"><span style="color:var(--gold-dark)">◆</span><span>Approve draft Bills of Lading with a full audit trail</span></div>
+        <div class="flex gap-3 items-start"><span style="color:var(--gold-dark)">◆</span><span>Invoices, dues, SOA and balance certification requests</span></div>
+        <div class="flex gap-3 items-start"><span style="color:var(--gold-dark)">◆</span><span>WhatsApp alerts and lookups with secure portal links</span></div>
+      </div>
+    </div>
+    <div class="mono" style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#6E82A0;border-top:1px solid rgba(210,169,79,.25);padding-top:16px">Prakash House, Gorwa, Vadodara · pciplindia.com · info@prakashchemicals.com<br>Solution partner: Ensetu Solutions · SAP BTP · Clean Core</div>
+  </div>
+
+  <!-- Right: login card -->
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:32px">
+    <div style="width:100%;max-width:420px">
+      <img src="assets/pcipl-logo-transparent.png" alt="Prakash Chemicals International" style="height:52px;margin-bottom:14px">
+      <div class="kicker">Secure Access · SAP Cloud Identity (IAS)</div>
+      <h1 style="font-size:26px;color:var(--navy-700);margin:0 0 4px;font-weight:600">Sign in to your account</h1>
+      <p style="color:var(--muted);margin:0 0 22px">Use the business email registered with Prakash Chemicals.</p>
+
+      <div class="card"><div class="card-b">
+        <form action="dashboard.html" method="get">
+          <div class="field">
+            <label>Business email <span class="req">*</span></label>
+            <input class="input" type="email" value="anna.kowalski@chemtrade-eu.de" required>
+          </div>
+          <div class="field">
+            <label>Password <span class="req">*</span></label>
+            <input class="input" type="password" value="••••••••••" required>
+            <div class="help"><a href="#">Forgot password?</a> · OTP sign-in available where enabled</div>
+          </div>
+          <div class="field">
+            <label>Select company account</label>
+            <select class="select">
+              <option>ChemTrade Europe GmbH — Düsseldorf, Germany (CUST-100482)</option>
+              <option>ChemTrade Polska Sp. z o.o. — Warsaw, Poland (CUST-100513)</option>
+            </select>
+            <div class="help">You will only see data for accounts mapped to your login.</div>
+          </div>
+          <button class="btn btn-primary w-full justify-center" type="submit" style="width:100%">Sign in securely</button>
+        </form>
+        <div class="divider"></div>
+        <div class="notice n-navy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6Z"/><path d="m9.5 12 2 2 3.5-3.5"/></svg>
+          <span>Customer-account authorization is enforced in backend services, not only in this screen. All access is logged.</span>
+        </div>
+      </div></div>
+
+      <p style="text-align:center;color:var(--muted);font-size:12px;margin-top:16px">New customer? <a href="feedback.html">Request portal access</a> through your Prakash Chemicals account manager.</p>
+      <p class="mono" style="text-align:center;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:22px">Confidential · Prototype for requirement validation</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

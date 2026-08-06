@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recent Orders — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Phase 1 Visibility · Source: SAP S/4HANA sales orders</div>
+          <h1>Recent Orders</h1>
+          <div class="sub">Orders from the last 12 months with filters, document links and export. History window to be confirmed with Prakash Chemicals.</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-outline" href="current-orders.html">Current orders</a>
+          <a class="btn btn-primary" href="#">Export to Excel</a>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="lbl">Orders (12 months)</div><div class="val">42</div><div class="sub">Across 7 products</div></div>
+        <div class="stat green"><div class="lbl">Delivered</div><div class="val">33</div><div class="sub">On-time rate 88%</div></div>
+        <div class="stat"><div class="lbl">Open</div><div class="val">7</div><div class="sub"><a href="current-orders.html">Track current orders →</a></div></div>
+        <div class="stat gold"><div class="lbl">Total Volume</div><div class="val">1,940 MT</div><div class="sub">FY to date</div></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px"><div class="card-b" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+        <div class="field" style="margin:0;min-width:220px;flex:1"><label>Search</label><input class="input" placeholder="Order no., PO, product…"></div>
+        <div class="field" style="margin:0"><label>Period</label><select class="select"><option>Last 12 months</option><option>Last 6 months</option><option>Last 3 months</option></select></div>
+        <div class="field" style="margin:0"><label>Product</label><select class="select"><option>All products</option><option>Acetic Acid Glacial</option><option>Caustic Soda Flakes</option><option>Soda Ash Dense</option><option>Citric Acid Monohydrate</option><option>Phosphoric Acid 85% FG</option><option>Hydrogen Peroxide 50%</option><option>Potassium Carbonate Tech</option></select></div>
+        <div class="field" style="margin:0"><label>Status</label><select class="select"><option>All</option><option>Delivered</option><option>Open</option><option>Cancelled</option></select></div>
+        <button class="btn btn-primary" onclick="toast('Filters applied (simulated) — showing 8 of 42 orders.')">Apply</button>
+      </div></div>
+
+      <div class="card">
+        <div class="card-h"><h3>Order History</h3><span class="hint">Showing 8 of 42</span></div>
+        <div class="tablewrap"><table class="tbl">
+          <thead><tr><th>Order No.</th><th>Order Date</th><th>Product</th><th class="num">Qty</th><th class="num">Value</th><th>Status</th><th>Documents</th></tr></thead>
+          <tbody>
+            <tr><td><a class="rowlink" href="order-detail.html">SO-2400187</a></td><td class="mono" style="font-size:12px">02 Jul 2026</td><td>Acetic Acid Glacial 99.8%</td><td class="num">64 MT</td><td class="num">€ 41,600</td><td><span class="badge b-navy">In Transit</span></td><td><a href="documents.html">Invoice</a> · <a href="qc-reports.html">CoA</a></td></tr>
+            <tr><td><a class="rowlink" href="order-detail.html">SO-2400154</a></td><td class="mono" style="font-size:12px">04 Jun 2026</td><td>Caustic Soda Flakes 98%</td><td class="num">96 MT</td><td class="num">€ 28,200</td><td><span class="badge b-green">Delivered</span></td><td><a href="documents.html">Invoice</a> · <a href="documents.html">BL</a> · <a href="qc-reports.html">CoA</a></td></tr>
+            <tr><td><a class="rowlink" href="order-detail.html">SO-2400121</a></td><td class="mono" style="font-size:12px">11 May 2026</td><td>Soda Ash Dense</td><td class="num">120 MT</td><td class="num">€ 18,700</td><td><span class="badge b-green">Delivered</span></td><td><a href="documents.html">Invoice</a> · <a href="documents.html">BL</a></td></tr>
+            <tr><td><a class="rowlink" href="order-detail.html">SO-2400098</a></td><td class="mono" style="font-size:12px">19 Apr 2026</td><td>Citric Acid Monohydrate</td><td class="num">40 MT</td><td class="num">€ 52,400</td><td><span class="badge b-green">Delivered</span></td><td><a href="documents.html">Invoice</a> · <a href="qc-reports.html">CoA</a></td></tr>
+            <tr><td><a class="rowlink" href="order-detail.html">SO-2400076</a></td><td class="mono" style="font-size:12px">28 Mar 2026</td><td>Phosphoric Acid 85% FG</td><td class="num">24 MT</td><td class="num">€ 41,500</td><td><span class="badge b-green">Delivered</span></td><td><a href="documents.html">Invoice</a> · <a href="documents.html">BL</a> · <a href="qc-reports.html">CoA</a></td></tr>
+            <tr><td><a class="rowlink" href="order-detail.html">SO-2400052</a></td><td class="mono" style="font-size:12px">17 Feb 2026</td><td>Hydrogen Peroxide 50%</td><td class="num">32 MT</td><td class="num">€ 21,900</td><td><span class="badge b-green">Delivered</span></td><td><a href="documents.html">Invoice</a></td></tr>
+            <tr><td><a class="rowlink" href="order-detail.html">SO-2400031</a></td><td class="mono" style="font-size:12px">25 Jan 2026</td><td>Acetic Acid Glacial 99.8%</td><td class="num">64 MT</td><td class="num">€ 40,100</td><td><span class="badge b-green">Delivered</span></td><td><a href="documents.html">Invoice</a> · <a href="documents.html">BL</a> · <a href="qc-reports.html">CoA</a></td></tr>
+            <tr><td><a class="rowlink" href="order-detail.html">SO-2400012</a></td><td class="mono" style="font-size:12px">09 Jan 2026</td><td>Potassium Carbonate Tech</td><td class="num">18 MT</td><td class="num">€ 17,200</td><td><span class="badge b-slate">Cancelled</span></td><td>—</td></tr>
+          </tbody>
+        </table></div>
+        <div class="card-b" style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line)">
+          <span style="color:var(--muted);font-size:12px">Page 1 of 6</span>
+          <div style="display:flex;gap:6px"><a class="btn btn-sm btn-outline" href="#">Previous</a><a class="btn btn-sm btn-outline" href="#">Next</a></div>
+        </div>
+      </div>
+
+      <div class="notice n-gold section-gap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+        <span><b>To confirm with Prakash Chemicals:</b> history window (12 months assumed), fields to expose, export rules and expected order volumes for performance sizing.</span>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('recent-orders','Orders & Shipments','Recent Orders');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

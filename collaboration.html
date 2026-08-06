@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collaboration Hub — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+<style>
+.thr{display:block;padding:12px 16px;border-bottom:1px solid var(--line);text-decoration:none!important;color:inherit;cursor:pointer;border-left:3px solid transparent}
+.thr:hover{background:#F3F7FC}
+.thr.active{background:#F3F7FC;border-left-color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Recommended as controlled conversation context first · Deeper collaboration in Release 2</div>
+          <h1>Customer Collaboration Hub</h1>
+          <div class="sub">Structured threads linked to orders, inquiries, documents and workflows — one searchable history instead of scattered email, calls and spreadsheets.</div>
+        </div>
+        <div class="actions"><a class="btn btn-primary" href="#composer" onclick="document.getElementById('composer-input').focus()">New conversation</a></div>
+      </div>
+
+      <div class="grid2" style="grid-template-columns:1fr 1.6fr">
+        <!-- Thread list -->
+        <div class="card">
+          <div class="card-h"><h3>Threads</h3><div class="right"><select class="select" style="width:auto;padding:6px 10px;font-size:12px"><option>All contexts</option><option>Orders</option><option>Inquiries</option><option>Finance</option><option>Complaints</option></select></div></div>
+          <div id="threadlist"></div>
+        </div>
+
+        <!-- Active thread -->
+        <div class="card" id="thread">
+          <div class="card-h">
+            <h3 id="thr-title">Draft BL review — MV Green Horizon</h3>
+            <div class="right" id="thr-link"></div>
+          </div>
+          <div class="card-b thread" id="thr-msgs" style="max-height:420px;overflow-y:auto"></div>
+          <div class="card-b" style="border-top:1px solid var(--line)" id="composer">
+            <div style="display:flex;gap:8px">
+              <input class="input" id="composer-input" placeholder="Write a message… (attachments allowed per policy)" style="flex:1" onkeydown="if(event.key==='Enter'){sendMsg();return false;}">
+              <button class="btn btn-outline" title="Attach a file" onclick="toast('Prototype: attachments are simulated in this demo.')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="m21 11.5-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8L13 3.9a3.7 3.7 0 0 1 5.2 5.2L9.9 17.4a1.85 1.85 0 0 1-2.6-2.6l7.8-7.8"/></svg></button>
+              <button class="btn btn-primary" onclick="sendMsg()">Send</button>
+            </div>
+            <div class="help" style="margin-top:6px" id="thr-help"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notice n-gold section-gap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+        <span><b>To confirm with Prakash Chemicals:</b> which business objects get threads in the first release (orders, inquiries, invoices, complaints), attachment rules, internal ownership and moderation/audit expectations. Full hub depth is positioned for Release 2.</span>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>
+Shell.init('collaboration','Communication','Collaboration Hub');document.getElementById('foot').innerHTML=Shell.foot();
+
+const THREADS = {
+  bl: {
+    title:'Draft BL review — MV Green Horizon',
+    badge:'<span class="badge b-navy">Linked: SO-2400187</span> <a class="btn btn-sm btn-outline" href="order-detail.html">Open order</a>',
+    help:'Messages are linked to SO-2400187 and visible to the assigned Prakash Chemicals team. Escalate via <a href="feedback.html">Feedback / Complaints</a> if response is delayed.',
+    list:{t:'Draft BL review — MV Green Horizon', when:'15:47', sub:'<span class="badge b-navy" style="font-size:9px">SO-2400187</span> · Ravi Mehta, Anna, Import Desk'},
+    msgs:[
+      {dir:'in', who:'Ravi Mehta · Prakash Chemicals Customer Service', txt:'Hi Anna, the draft BL for MV Green Horizon is uploaded. Please review consignee and notify-party blocks carefully — we corrected the HS code from your last shipment. Cut-off for amendments is 05 Aug.', when:'03 Aug · 11:20'},
+      {dir:'in', who:'System · Workflow', txt:'📎 Draft_BL_MAEU-882140.pdf attached to this thread · <a href="bl-approval.html">Open in BL Approval</a>', when:'03 Aug · 11:21'},
+      {dir:'out', who:'You', txt:'Thanks Ravi. Checking with our import team — will respond by tomorrow. One question: is the freight noted as prepaid on the final version too?', when:'03 Aug · 15:47'},
+      {dir:'in', who:'Ravi Mehta · Prakash Chemicals Customer Service', txt:'Yes — CIF Hamburg, freight prepaid will appear on the final BL exactly as in the draft. Reminder: approval is still pending on your side.', when:'04 Aug · 09:02'},
+      {dir:'in', who:'System · Reminder', txt:'⏰ Approval overdue — documentation cut-off was 05 Aug. A WhatsApp reminder was sent to +49 •••• 8821. <a href="bl-approval.html">Approve or reject now</a>', when:'06 Aug · 08:00'}
+    ]
+  },
+  inv: {
+    title:'Invoice INV-90044987 — payment query',
+    badge:'<span class="badge b-gold">Linked: INV-90044987</span> <a class="btn btn-sm btn-outline" href="financials.html">Open invoice</a>',
+    help:'This thread is owned by the Prakash Chemicals Finance AR team. Escalated once on 03 Aug.',
+    list:{t:'Invoice INV-90044987 — payment query', when:'Mon', sub:'<span class="badge b-gold" style="font-size:9px">FINANCE</span> · Finance AR team · escalated once'},
+    msgs:[
+      {dir:'out', who:'Petra Lindt · ChemTrade Finance', txt:'We show INV-90044987 (€ 28,200) as part-shipment related. Our PO references a consolidated delivery — can you confirm the invoice covers only the June lot before we release payment?', when:'28 Jul · 10:12'},
+      {dir:'in', who:'Finance AR · Prakash Chemicals', txt:'Confirmed — the invoice covers the June lot of SO-2400154 only (96 MT Caustic Soda Flakes). Supporting delivery note DN-118220 is attached for reconciliation.', when:'29 Jul · 14:40'},
+      {dir:'in', who:'System · Workflow', txt:'📎 Delivery_Note_DN-118220.pdf attached · <a href="documents.html">Open in Document Finder</a>', when:'29 Jul · 14:41'},
+      {dir:'out', who:'Petra Lindt · ChemTrade Finance', txt:'Thanks. Reconciliation in progress — payment is scheduled in this week’s run. Apologies for the delay past the due date.', when:'04 Aug · 09:30'}
+    ]
+  },
+  rfq: {
+    title:'Citric acid quarterly contract RFQ',
+    badge:'<span class="badge b-indigo">Linked: RFQ-2600044</span> <a class="btn btn-sm btn-outline" href="inquiry.html">Open inquiry</a>',
+    help:'This thread is owned by the Prakash Chemicals EU sales desk. Quote is in preparation.',
+    list:{t:'Citric acid quarterly contract RFQ', when:'28 Jul', sub:'<span class="badge b-indigo" style="font-size:9px">RFQ-2600044</span> · Sales EU desk'},
+    msgs:[
+      {dir:'out', who:'You', txt:'Following up on RFQ-2600044 — we are targeting 40 MT per quarter of Citric Acid Monohydrate FG, CIF Hamburg, starting Q4 2026. Can you quote an annual contract rate versus spot?', when:'24 Jul · 11:05'},
+      {dir:'in', who:'Sales EU Desk · Prakash Chemicals', txt:'Thanks Anna. New FSSC 22000-certified capacity comes online in Q4, so an annual structure is well timed. We are preparing both options: fixed annual rate and quarterly indexed.', when:'26 Jul · 09:48'},
+      {dir:'in', who:'Sales EU Desk · Prakash Chemicals', txt:'Quote draft is in internal review — expect it in the portal by 08 Aug. You will get a WhatsApp alert when it is published.', when:'28 Jul · 16:20'}
+    ]
+  },
+  qc: {
+    title:'Complaint QC-C-1182 — packaging damage',
+    badge:'<span class="badge b-green">Resolved</span> <a class="btn btn-sm btn-outline" href="feedback.html">Open ticket</a>',
+    help:'This ticket was resolved on 11 Jun with an 8D report. Reopen via Feedback / Complaints if needed.',
+    list:{t:'Complaint QC-C-1182 — packaging damage', when:'11 Jun', sub:'<span class="badge b-green" style="font-size:9px">RESOLVED</span> · Quality team · closed with 8D report'},
+    msgs:[
+      {dir:'out', who:'You', txt:'Raising a complaint for SO-2400121: 14 bags of Soda Ash Dense arrived with torn outer packaging in container 2. Photos attached.', when:'28 May · 09:14'},
+      {dir:'in', who:'Quality Team · Prakash Chemicals', txt:'Acknowledged — ticket QC-C-1182 created, owner assigned, SLA 5 working days. We are reviewing stuffing records and carrier handling for this container.', when:'28 May · 13:02'},
+      {dir:'in', who:'Quality Team · Prakash Chemicals', txt:'Root cause identified: pallet strapping deviation at stuffing. Corrective actions added to the stuffing checklist. 8D report attached; credit note for 14 bags approved.', when:'09 Jun · 15:37'},
+      {dir:'out', who:'You', txt:'8D report reviewed and accepted. Thanks for the structured closure — please close the ticket.', when:'11 Jun · 10:21'}
+    ]
+  }
+};
+
+let activeThread='bl';
+const _t=new URLSearchParams(location.search).get('t');
+if(_t && THREADS[_t]) activeThread=_t;
+function renderList(){
+  document.getElementById('threadlist').innerHTML = Object.entries(THREADS).map(([id,t])=>
+    '<a class="thr'+(id===activeThread?' active':'')+'" onclick="openThread(\''+id+'\')">'+
+    '<div style="display:flex;justify-content:space-between;gap:8px"><b style="font-size:13px">'+t.list.t+'</b><span class="mono" style="font-size:10px;color:var(--muted)">'+t.list.when+'</span></div>'+
+    '<div style="font-size:11.5px;color:var(--muted);margin-top:2px">'+t.list.sub+'</div></a>').join('');
+}
+function renderMsgs(){
+  const t=THREADS[activeThread];
+  document.getElementById('thr-title').textContent=t.title;
+  document.getElementById('thr-link').innerHTML=t.badge;
+  document.getElementById('thr-help').innerHTML=t.help;
+  const box=document.getElementById('thr-msgs');
+  box.innerHTML=t.msgs.map(m=>'<div class="msg msg-'+m.dir+'"><div class="who">'+m.who+'</div>'+m.txt+'<div class="when">'+m.when+'</div></div>').join('');
+  box.scrollTop=box.scrollHeight;
+}
+function openThread(id){activeThread=id;renderList();renderMsgs();}
+function sendMsg(){
+  const inp=document.getElementById('composer-input');
+  const v=inp.value.trim(); if(!v) return;
+  THREADS[activeThread].msgs.push({dir:'out',who:'You',txt:v.replace(/</g,'&lt;'),when:'Today · just now'});
+  inp.value=''; renderMsgs();
+  toast('Message posted to this thread (prototype — the assigned Prakash Chemicals team would be notified).');
+}
+renderList();renderMsgs();
+</script>
+</body>
+</html>

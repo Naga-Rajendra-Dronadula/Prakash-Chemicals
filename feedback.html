@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feedback &amp; Complaints — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Creates SAP C4C ticket with owner &amp; SLA · Also available via WhatsApp</div>
+          <h1>Feedback &amp; Complaints</h1>
+          <div class="sub">General feedback, quality complaints and service complaints — each becomes a tracked ticket with category routing, an owner and status updates.</div>
+        </div>
+      </div>
+
+      <div class="grid2" style="grid-template-columns:1.2fr 1fr">
+        <!-- Form -->
+        <div class="card">
+          <div class="card-h"><h3>Raise Feedback / Complaint</h3></div>
+          <div class="card-b">
+            <form action="pending-actions.html" onsubmit="return protoSubmit(this,'Ticket QC-C-1202 created — owner and SLA assigned (simulated).')">
+              <div class="field"><label>Type <span class="req">*</span></label>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <label class="typecard sel"><input type="radio" name="t" checked onchange="selType(this)"> <b>Quality complaint</b><div style="font-size:11px;color:var(--muted)">Product spec, contamination, packaging</div></label>
+                  <label class="typecard"><input type="radio" name="t" onchange="selType(this)"> <b>Service complaint</b><div style="font-size:11px;color:var(--muted)">Delays, documentation, communication</div></label>
+                  <label class="typecard"><input type="radio" name="t" onchange="selType(this)"> <b>General feedback</b><div style="font-size:11px;color:var(--muted)">Suggestions, appreciation</div></label>
+                </div>
+              </div>
+              <div class="formgrid">
+                <div class="field"><label>Category <span class="req">*</span></label><select class="select"><option>Packaging damage</option><option>Off-specification product</option><option>Short quantity</option><option>Documentation error</option><option>Delivery delay</option><option>Other</option></select></div>
+                <div class="field"><label>Related order / invoice</label><select class="select"><option>SO-2400187</option><option>SO-2400154</option><option>INV-90044987</option><option>Not order-related</option></select></div>
+              </div>
+              <div class="field"><label>Description <span class="req">*</span></label><textarea class="textarea" placeholder="What happened, when it was noticed, affected quantity/batch, impact on your operations…"></textarea></div>
+              <div class="formgrid">
+                <div class="field"><label>Batch number (if quality)</label><input class="input" placeholder="e.g., AA-26-0781"></div>
+                <div class="field"><label>Attachments</label><input class="input" type="file" multiple><div class="help">Photos, lab results — attachment policy to be confirmed.</div></div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center">
+                <button class="btn btn-primary" type="submit">Submit — get ticket number</button>
+                <a class="btn btn-wa" href="whatsapp.html">Or raise via WhatsApp</a>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <!-- Tickets -->
+          <div class="card">
+            <div class="card-h"><h3>My Tickets</h3></div>
+            <div class="tablewrap"><table class="tbl">
+              <thead><tr><th>Ticket</th><th>Subject</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="mono" style="font-size:12px">QC-C-1201</td><td>Drum labels smudged — SO-2400162</td><td><span class="badge b-amber">With Quality · SLA 3d</span></td></tr>
+                <tr><td class="mono" style="font-size:12px">SVC-1188</td><td>Late shipping docs — June shipment</td><td><span class="badge b-navy">Owner responded</span></td></tr>
+                <tr><td class="mono" style="font-size:12px">QC-C-1182</td><td>Packaging damage — SO-2400121</td><td><span class="badge b-green">Resolved · 8D shared</span></td></tr>
+              </tbody>
+            </table></div>
+            <div class="card-b" style="border-top:1px solid var(--line)"><a href="collaboration.html?t=qc" style="font-size:12.5px">Open ticket conversations in the Collaboration Hub →</a></div>
+          </div>
+
+          <!-- Resolution flow -->
+          <div class="card section-gap">
+            <div class="card-h"><h3>Ticket Lifecycle</h3></div>
+            <div class="card-b">
+              <div class="mstone done"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">Captured (portal or WhatsApp)</div><div class="d">Ticket number returned instantly</div></div></div>
+              <div class="mstone done"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">Categorized &amp; routed in C4C</div><div class="d">Owner + SLA assigned by category</div></div></div>
+              <div class="mstone now"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">Investigation &amp; response</div><div class="d">Status visible here; escalation available</div></div></div>
+              <div class="mstone"><div class="rail"><div class="dot"></div></div><div class="body"><div class="t">Resolution &amp; closure confirmation</div><div class="d">You confirm before the ticket closes</div></div></div>
+            </div>
+          </div>
+
+          <div class="notice n-gold section-gap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+            <span><b>To confirm with Prakash Chemicals:</b> ticket categories, SLAs, assignment rules, attachment handling and the escalation matrix.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<style>
+.typecard{flex:1;min-width:150px;border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;transition:border-color .15s,background .15s}
+.typecard.sel{border-color:var(--navy-600);background:var(--navy-100)}
+</style>
+<script>
+function selType(inp){
+  document.querySelectorAll('.typecard').forEach(function(l){l.classList.remove('sel')});
+  inp.closest('.typecard').classList.add('sel');
+}
+</script>
+<script>Shell.init('feedback','Communication','Feedback / Complaints');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BL Approval — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Phase 1B Workflow · Strong first-priority candidate</div>
+          <h1>Bill of Lading Approvals</h1>
+          <div class="sub">Review draft BLs, approve or reject with comments. Every action is logged with timestamp and user identity for a full audit trail.</div>
+        </div>
+        <div class="actions"><a class="btn btn-outline" href="pending-actions.html">All pending actions</a></div>
+      </div>
+
+      <div class="grid2" style="grid-template-columns:1.4fr 1fr">
+        <div>
+          <!-- Active approval -->
+          <div class="card">
+            <div class="card-h">
+              <h3>Draft BL — SO-2400187</h3>
+              <span class="badge b-red">Overdue · cut-off 05 Aug</span>
+              <div class="right"><a class="btn btn-sm btn-outline" href="order-detail.html">Open order</a></div>
+            </div>
+            <div class="card-b">
+              <dl class="kv">
+                <dt>BL draft no.</dt><dd class="mono" style="font-size:12px">MAEU-882140 (draft)</dd>
+                <dt>Shipper</dt><dd>Prakash Chemicals International Pvt. Ltd., Vadodara</dd>
+                <dt>Consignee</dt><dd>ChemTrade Europe GmbH, Düsseldorf</dd>
+                <dt>Notify party</dt><dd>ChemTrade Europe GmbH — Import Desk</dd>
+                <dt>Vessel / Voyage</dt><dd>MV Green Horizon · 26W31</dd>
+                <dt>POL → POD</dt><dd>Mundra, IN → Hamburg, DE</dd>
+                <dt>Cargo</dt><dd>Acetic Acid Glacial 99.8% · 64 MT · UN 2789, Class 8</dd>
+                <dt>Container</dt><dd class="mono" style="font-size:12px">MSKU-4812990-1 · Seal PSL-118842</dd>
+                <dt>Freight terms</dt><dd>CIF Hamburg · Freight prepaid</dd>
+              </dl>
+
+              <!-- Doc preview placeholder -->
+              <div style="margin-top:16px;border:1.5px dashed var(--line);border-radius:8px;background:var(--ice);padding:26px;text-align:center">
+                <div class="mono" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Secure document viewer</div>
+                <div style="font-family:'Spectral',serif;font-size:17px;color:var(--navy-700);margin-top:6px">Draft_BL_MAEU-882140_SO-2400187.pdf</div>
+                <div style="color:var(--muted);font-size:12px;margin-top:4px">3 pages · Watermarked DRAFT · Download is logged</div>
+                <a class="btn btn-outline btn-sm" style="margin-top:12px" href="documents.html">Open full preview</a>
+              </div>
+
+              <div class="field" style="margin-top:16px">
+                <label>Comments (required if rejecting)</label>
+                <textarea class="textarea" placeholder="e.g., Please correct the notify party address to our Hamburg branch…"></textarea>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <a class="btn btn-green" href="pending-actions.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="m5 13 4 4L19 7"/></svg> Approve draft BL</a>
+                <a class="btn btn-red" href="collaboration.html?t=bl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="width:14px;height:14px"><path d="M6 6l12 12M18 6 6 18"/></svg> Reject with comments</a>
+                <a class="btn btn-outline" href="collaboration.html">Ask a question first</a>
+              </div>
+              <div class="notice n-navy" style="margin-top:14px">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6Z"/><path d="m9.5 12 2 2 3.5-3.5"/></svg>
+                <span>Your action will be recorded as <b>Anna Kowalski · ChemTrade Europe GmbH</b> with a server timestamp, and the Prakash Chemicals documentation team is notified instantly. Whether a legally accepted digital signature is required is a point to confirm with Prakash Chemicals.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <!-- Queue -->
+          <div class="card">
+            <div class="card-h"><h3>Approval Queue</h3></div>
+            <div class="tablewrap"><table class="tbl">
+              <thead><tr><th>Order</th><th>Vessel</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr style="background:#FFFDF6"><td class="mono" style="font-size:12px"><b>SO-2400187</b></td><td>MV Green Horizon</td><td><span class="badge b-red">Awaiting you</span></td></tr>
+                <tr><td class="mono" style="font-size:12px"><a href="order-detail.html">SO-2400225</a></td><td>MV Baltic Trader</td><td><span class="badge b-amber">Draft expected 20 Aug</span></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <!-- History -->
+          <div class="card section-gap">
+            <div class="card-h"><h3>Approval History &amp; Audit Trail</h3></div>
+            <div class="card-b">
+              <div class="mstone done"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">SO-2400154 — Approved</div><div class="d">18 Jun 2026 14:32 CET · Anna Kowalski · v2 after 1 correction round</div></div></div>
+              <div class="mstone done"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">SO-2400154 — Rejected (v1)</div><div class="d">15 Jun 2026 · “HS code line 2 incorrect” · corrected by Prakash Chemicals in 1 day</div></div></div>
+              <div class="mstone done"><div class="rail"><div class="dot"></div></div><div class="body"><div class="t">SO-2400121 — Approved</div><div class="d">22 May 2026 09:05 CET · Anna Kowalski · no changes</div></div></div>
+            </div>
+          </div>
+
+          <!-- Before/after -->
+          <div class="card card-dark section-gap"><div class="card-b">
+            <h3 style="margin:0 0 8px;font-size:14px">Why this workflow matters</h3>
+            <p style="margin:0;color:#9FB2C9;font-size:12.5px"><b style="color:#fff">Before:</b> BL drafts moved through email attachment chains with version confusion and missed cut-offs.<br><br><b style="color:#fff">After:</b> one controlled document, approve/reject with comments, automatic reminders on WhatsApp, and a complete audit trail.</p>
+            <div class="divider" style="background:rgba(210,169,79,.3)"></div>
+            <div style="font-size:12px;color:var(--gold-dark)">Reminders: portal + <a href="whatsapp.html" style="color:#fff">WhatsApp approval prompt</a> with secure link back to this screen.</div>
+          </div></div>
+        </div>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('bl-approval','Orders & Shipments','BL Approvals');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

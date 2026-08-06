@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pending Actions — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Aggregated from portal workflows, SAP/C4C tasks and finance status</div>
+          <h1>My Pending Actions</h1>
+          <div class="sub">Everything that needs your attention in one queue: approvals, feedback, payments and profile confirmations.</div>
+        </div>
+        <div class="actions"><a class="btn btn-outline" href="whatsapp.html">Get reminders on WhatsApp</a></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat red"><div class="lbl">Overdue</div><div class="val">1</div><div class="sub">BL approval past cut-off</div></div>
+        <div class="stat gold"><div class="lbl">Due this week</div><div class="val">2</div><div class="sub">Sample feedback + invoice</div></div>
+        <div class="stat"><div class="lbl">No due date</div><div class="val">1</div><div class="sub">Profile confirmation</div></div>
+        <div class="stat green"><div class="lbl">Completed (30 days)</div><div class="val">6</div><div class="sub">Avg response 1.8 days</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Action Queue (4)</h3>
+          <div class="right">
+            <select class="select" style="width:auto;padding:6px 10px;font-size:12px"><option>All types</option><option>BL Approval</option><option>Sample</option><option>Payment</option><option>Profile</option></select>
+          </div>
+        </div>
+        <div class="tablewrap"><table class="tbl">
+          <thead><tr><th>Priority</th><th>Action</th><th>Type</th><th>Reference</th><th>Raised</th><th>Due</th><th></th></tr></thead>
+          <tbody>
+            <tr style="background:#FFF8F7">
+              <td><span class="badge b-red">HIGH</span></td>
+              <td><b>Review and approve draft Bill of Lading</b><div style="font-size:11.5px;color:var(--muted)">MV Green Horizon · documentation cut-off passed</div></td>
+              <td><span class="badge b-navy">BL Approval</span></td>
+              <td class="mono" style="font-size:12px"><a href="order-detail.html">SO-2400187</a></td>
+              <td class="mono" style="font-size:12px">03 Aug</td>
+              <td><span class="badge b-red">Overdue 1d</span></td>
+              <td><a class="btn btn-sm btn-primary" href="bl-approval.html">Review now</a></td>
+            </tr>
+            <tr>
+              <td><span class="badge b-amber">MED</span></td>
+              <td><b>Provide feedback on delivered sample</b><div style="font-size:11.5px;color:var(--muted)">Sodium Benzoate FG — 2 kg sample delivered 29 Jul</div></td>
+              <td><span class="badge b-gold">Sample</span></td>
+              <td class="mono" style="font-size:12px"><a href="sample-request.html">SR-2400031</a></td>
+              <td class="mono" style="font-size:12px">29 Jul</td>
+              <td class="mono" style="font-size:12px">12 Aug</td>
+              <td><a class="btn btn-sm btn-outline" href="sample-request.html">Give feedback</a></td>
+            </tr>
+            <tr>
+              <td><span class="badge b-amber">MED</span></td>
+              <td><b>Invoice INV-90045121 due for payment</b><div style="font-size:11.5px;color:var(--muted)">€ 41,600 · SO-2400187 · terms NET 30</div></td>
+              <td><span class="badge b-navy">Payment</span></td>
+              <td class="mono" style="font-size:12px"><a href="financials.html">INV-90045121</a></td>
+              <td class="mono" style="font-size:12px">28 Jul</td>
+              <td class="mono" style="font-size:12px">14 Aug</td>
+              <td><a class="btn btn-sm btn-outline" href="financials.html">View invoice</a></td>
+            </tr>
+            <tr>
+              <td><span class="badge b-slate">LOW</span></td>
+              <td><b>Confirm WhatsApp notification preferences</b><div style="font-size:11.5px;color:var(--muted)">Review and confirm your alert preferences per channel</div></td>
+              <td><span class="badge b-wa">Profile</span></td>
+              <td class="mono" style="font-size:12px"><a href="profile.html">KYC</a></td>
+              <td class="mono" style="font-size:12px">20 Jul</td>
+              <td>—</td>
+              <td><a class="btn btn-sm btn-outline" href="profile.html">Confirm</a></td>
+            </tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="grid2 section-gap">
+        <div class="card">
+          <div class="card-h"><h3>Recently Completed</h3></div>
+          <div class="tablewrap"><table class="tbl">
+            <thead><tr><th>Action</th><th>Completed</th><th>Outcome</th></tr></thead>
+            <tbody>
+              <tr><td>BL approval — SO-2400154</td><td class="mono" style="font-size:12px">18 Jun</td><td><span class="badge b-green">Approved</span></td></tr>
+              <tr><td>Complaint QC-C-1182 closure confirmation</td><td class="mono" style="font-size:12px">11 Jun</td><td><span class="badge b-green">Accepted</span></td></tr>
+              <tr><td>Sample feedback — SR-2400024</td><td class="mono" style="font-size:12px">02 Jun</td><td><span class="badge b-green">Submitted</span></td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Where actions come from</h3></div>
+          <div class="card-b" style="font-size:12.5px;color:var(--muted)">
+            <p style="margin:0 0 10px">This queue aggregates tasks from: <b style="color:var(--ink)">portal workflow engine</b> (BL approvals, sample feedback), <b style="color:var(--ink)">SAP C4C</b> (ticket confirmations), and <b style="color:var(--ink)">SAP S/4HANA finance</b> (payment due signals).</p>
+            <div class="notice n-gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+              <span><b>To confirm with Prakash Chemicals:</b> which task types come from SAP/C4C versus portal-only workflows in the first release.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('pending','Overview','Pending Actions');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

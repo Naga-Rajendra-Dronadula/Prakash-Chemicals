@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Approved Products — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Phasing to confirm · Source: SAP C4C/CX qualification data + quality approvals</div>
+          <h1>Approved / Qualified Products</h1>
+          <div class="sub">Products qualified for ChemTrade Europe GmbH, with qualification status and linked documents. Depends on reliable customer-specific mapping — ownership to be confirmed.</div>
+        </div>
+        <div class="actions"><a class="btn btn-outline" href="catalogue.html">Full catalogue</a><a class="btn btn-primary" href="sample-request.html">Qualify a new product</a></div>
+      </div>
+
+      <div class="tabs">
+        <a href="catalogue.html">All products</a>
+        <a class="active" href="approved-products.html">Approved / qualified</a>
+        <a href="catalogue.html#related">Related to my purchases</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat green"><div class="lbl">Approved</div><div class="val">6</div><div class="sub">Active qualification</div></div>
+        <div class="stat gold"><div class="lbl">In Qualification</div><div class="val">2</div><div class="sub">1 sample in evaluation</div></div>
+        <div class="stat"><div class="lbl">Expiring Soon</div><div class="val">1</div><div class="sub">Re-qualification due Q4 2026</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h3>Qualification Status</h3><span class="hint">WhatsApp alert on status change</span></div>
+        <div class="tablewrap"><table class="tbl">
+          <thead><tr><th>Product</th><th>Grade</th><th>Qualified Since</th><th>Valid Until</th><th>Status</th><th>Documents</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><a class="rowlink" href="product-detail.html">Acetic Acid Glacial 99.8%</a></td><td>Food E260</td><td class="mono" style="font-size:12px">Mar 2024</td><td class="mono" style="font-size:12px">Mar 2027</td><td><span class="badge b-green">Approved</span></td><td><a href="documents.html">Spec</a> · <a href="qc-reports.html">CoA</a></td><td><a class="btn btn-sm btn-outline" href="inquiry.html">RFQ</a></td></tr>
+            <tr><td><a class="rowlink" href="product-detail.html">Caustic Soda Flakes 98%</a></td><td>Technical</td><td class="mono" style="font-size:12px">Jun 2023</td><td class="mono" style="font-size:12px">Jun 2027</td><td><span class="badge b-green">Approved</span></td><td><a href="documents.html">Spec</a> · <a href="qc-reports.html">CoA</a></td><td><a class="btn btn-sm btn-outline" href="inquiry.html">RFQ</a></td></tr>
+            <tr><td><a class="rowlink" href="product-detail.html">Citric Acid Monohydrate</a></td><td>Food</td><td class="mono" style="font-size:12px">Jan 2025</td><td class="mono" style="font-size:12px">Jan 2028</td><td><span class="badge b-green">Approved</span></td><td><a href="documents.html">Spec</a> · <a href="qc-reports.html">CoA</a></td><td><a class="btn btn-sm btn-outline" href="inquiry.html">RFQ</a></td></tr>
+            <tr><td><a class="rowlink" href="product-detail.html">Phosphoric Acid 85% FG</a></td><td>Food</td><td class="mono" style="font-size:12px">Feb 2026</td><td class="mono" style="font-size:12px">Feb 2029</td><td><span class="badge b-green">Approved</span></td><td><a href="documents.html">Spec</a> · <a href="qc-reports.html">CoA</a></td><td><a class="btn btn-sm btn-outline" href="inquiry.html">RFQ</a></td></tr>
+            <tr><td><a class="rowlink" href="product-detail.html">Hydrogen Peroxide 50%</a></td><td>Technical</td><td class="mono" style="font-size:12px">Jan 2026</td><td class="mono" style="font-size:12px">Jan 2029</td><td><span class="badge b-green">Approved</span></td><td><a href="documents.html">Spec</a></td><td><a class="btn btn-sm btn-outline" href="inquiry.html">RFQ</a></td></tr>
+            <tr><td><a class="rowlink" href="product-detail.html">Soda Ash Dense</a></td><td>Technical</td><td class="mono" style="font-size:12px">Sep 2022</td><td class="mono" style="font-size:12px"><span style="color:var(--amber)">Nov 2026</span></td><td><span class="badge b-amber">Re-qualification due</span></td><td><a href="documents.html">Spec</a></td><td><a class="btn btn-sm btn-primary" href="sample-request.html">Start re-qualification</a></td></tr>
+            <tr><td><a class="rowlink" href="product-detail.html">Sodium Benzoate FG</a></td><td>Food</td><td class="mono" style="font-size:12px">—</td><td class="mono" style="font-size:12px">—</td><td><span class="badge b-gold">Sample in evaluation</span></td><td><a href="sample-request.html">SR-2400031</a></td><td><a class="btn btn-sm btn-outline" href="sample-request.html">Track</a></td></tr>
+            <tr><td><a class="rowlink" href="product-detail.html">Sodium Bicarbonate FG</a></td><td>Food</td><td class="mono" style="font-size:12px">—</td><td class="mono" style="font-size:12px">—</td><td><span class="badge b-gold">Qualification requested</span></td><td>—</td><td><a class="btn btn-sm btn-outline" href="collaboration.html">Discuss</a></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="notice n-gold section-gap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+        <span><b>To confirm with Prakash Chemicals:</b> whether reliable customer-specific approval mapping exists today, who maintains it, and where it lives (C4C, quality module or curated list). This screen assumes such a source is agreed.</span>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('approved','Products & Pre-Sales','Approved Products');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

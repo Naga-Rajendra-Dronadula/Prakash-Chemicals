@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Order SO-2400187 — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker"><a href="current-orders.html">Current Orders</a> / Order Detail</div>
+          <h1 class="mono" style="font-family:'IBM Plex Mono',monospace;font-size:22px">SO-2400187 <span class="badge b-navy" style="vertical-align:middle;margin-left:8px">In Transit</span></h1>
+          <div class="sub">Acetic Acid Glacial 99.8% · 64 MT · Your PO: PO-EU-5521 · Ordered 02 Jul 2026</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-outline" href="collaboration.html">Order conversation</a>
+          <a class="btn btn-red" href="bl-approval.html">Approve Draft BL</a>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div>
+          <!-- Order lines -->
+          <div class="card">
+            <div class="card-h"><h3>Order Lines</h3><span class="hint">SAP S/4HANA sales order</span></div>
+            <div class="tablewrap"><table class="tbl">
+              <thead><tr><th>Line</th><th>Product</th><th class="num">Qty</th><th class="num">Unit Price</th><th class="num">Value</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td class="mono" style="font-size:12px">10</td><td>Acetic Acid Glacial 99.8% — 30 kg drums<div style="font-size:11.5px;color:var(--muted)">Batch AA-26-0781 · <a href="product-detail.html">Product info</a></div></td><td class="num">48 MT</td><td class="num">€ 650 / MT</td><td class="num">€ 31,200</td><td><span class="badge b-navy">Shipped</span></td></tr>
+                <tr><td class="mono" style="font-size:12px">20</td><td>Acetic Acid Glacial 99.8% — IBC 1000 L<div style="font-size:11.5px;color:var(--muted)">Batch AA-26-0782 · <a href="product-detail.html">Product info</a></div></td><td class="num">16 MT</td><td class="num">€ 650 / MT</td><td class="num">€ 10,400</td><td><span class="badge b-navy">Shipped</span></td></tr>
+              </tbody>
+            </table></div>
+            <div class="card-b" style="border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:24px">
+              <span style="color:var(--muted)">Order value</span><b>€ 41,600</b>
+            </div>
+          </div>
+
+          <!-- Shipment -->
+          <div class="card section-gap">
+            <div class="card-h"><h3>Shipment</h3><span class="hint">SAP + approved logistics source</span></div>
+            <div class="card-b">
+              <dl class="kv">
+                <dt>Vessel</dt><dd>MV Green Horizon · Voyage 26W31</dd>
+                <dt>Container</dt><dd class="mono" style="font-size:12px">MSKU-4812990-1 (40ft) · FCL</dd>
+                <dt>Port of loading</dt><dd>Mundra, India — departed 26 Jul 2026</dd>
+                <dt>Port of discharge</dt><dd>Hamburg, Germany</dd>
+                <dt>ETA</dt><dd><b>28 Aug 2026</b> <span class="badge b-green">On schedule</span></dd>
+                <dt>Incoterms</dt><dd>CIF Hamburg</dd>
+              </dl>
+            </div>
+          </div>
+
+          <!-- Documents -->
+          <div class="card section-gap">
+            <div class="card-h"><h3>Linked Documents</h3><div class="right"><a class="btn btn-sm btn-ghost" href="documents.html">Open Document Finder</a></div></div>
+            <div class="tablewrap"><table class="tbl">
+              <thead><tr><th>Document</th><th>Type</th><th>Date</th><th></th></tr></thead>
+              <tbody>
+                <tr><td>Draft Bill of Lading — MV Green Horizon</td><td><span class="badge b-red">BL DRAFT</span></td><td class="mono" style="font-size:12px">03 Aug</td><td><a class="btn btn-sm btn-primary" href="bl-approval.html">Review &amp; approve</a></td></tr>
+                <tr><td>Commercial Invoice INV-90045121</td><td><span class="badge b-navy">INVOICE</span></td><td class="mono" style="font-size:12px">28 Jul</td><td><a class="btn btn-sm btn-outline" href="financials.html">View</a></td></tr>
+                <tr><td>CoA — Batch AA-26-0781 / 0782</td><td><span class="badge b-green">COA</span></td><td class="mono" style="font-size:12px">24 Jul</td><td><a class="btn btn-sm btn-outline" href="qc-reports.html">Download</a></td></tr>
+                <tr><td>Container Stuffing Report</td><td><span class="badge b-green">STUFFING</span></td><td class="mono" style="font-size:12px">25 Jul</td><td><a class="btn btn-sm btn-outline" href="qc-reports.html">Download</a></td></tr>
+                <tr><td>Packing List</td><td><span class="badge b-slate">PACKING</span></td><td class="mono" style="font-size:12px">25 Jul</td><td><a class="btn btn-sm btn-outline" href="documents.html">Download</a></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+
+        <div>
+          <!-- Milestones -->
+          <div class="card">
+            <div class="card-h"><h3>Milestone Tracker</h3><span class="hint">Refreshed from SAP events</span></div>
+            <div class="card-b">
+              <div class="mstone done"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">Order confirmed</div><div class="d">04 Jul 2026 · SAP order confirmation sent</div></div></div>
+              <div class="mstone done"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">QC passed — CoA issued</div><div class="d">24 Jul 2026 · Batches AA-26-0781/0782 · <a href="qc-reports.html">View CoA</a></div></div></div>
+              <div class="mstone done"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">Container stuffed &amp; sealed</div><div class="d">25 Jul 2026 · <a href="qc-reports.html">Stuffing report</a></div></div></div>
+              <div class="mstone done"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">Vessel departed Mundra</div><div class="d">26 Jul 2026 · WhatsApp alert sent ✓</div></div></div>
+              <div class="mstone now"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">Draft BL awaiting your approval</div><div class="d">Issued 03 Aug · <a href="bl-approval.html"><b>Action required</b></a></div></div></div>
+              <div class="mstone"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">Arrival at Hamburg</div><div class="d">ETA 28 Aug 2026</div></div></div>
+              <div class="mstone"><div class="rail"><div class="dot"></div></div><div class="body"><div class="t">Delivery &amp; POD</div><div class="d">Planned early Sep 2026</div></div></div>
+            </div>
+          </div>
+
+          <!-- Conversation preview -->
+          <div class="card section-gap">
+            <div class="card-h"><h3>Order Conversation</h3><div class="right"><a class="btn btn-sm btn-ghost" href="collaboration.html">Open thread</a></div></div>
+            <div class="card-b thread">
+              <div class="msg msg-in"><div class="who">Ravi Mehta · Prakash Chemicals CS</div>Draft BL uploaded for your review. Please approve or share corrections by 05 Aug so we meet the vessel documentation cut-off.<div class="when">03 Aug · 11:20</div></div>
+              <div class="msg msg-out"><div class="who">You</div>Checking with our import team — will respond by tomorrow.<div class="when">03 Aug · 15:47</div></div>
+            </div>
+            <div class="card-b" style="border-top:1px solid var(--line);display:flex;gap:8px">
+              <input class="input" placeholder="Write a message on this order…" style="flex:1" onkeydown="if(event.key==='Enter')location.href='collaboration.html'">
+              <a class="btn btn-primary" href="collaboration.html">Send</a>
+            </div>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="card card-gold section-gap"><div class="card-b" style="display:flex;gap:12px;align-items:center">
+            <span class="badge b-wa">WHATSAPP</span>
+            <div style="flex:1;font-size:12.5px">Milestone alerts for this order are being sent to <b>+49 •••• 8821</b>. <a href="profile.html">Manage preferences</a> · <a href="whatsapp.html">See channel demo</a></div>
+          </div></div>
+        </div>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('current-orders','Orders & Shipments','Order Detail — SO-2400187');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

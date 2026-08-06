@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product Catalogue — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+<style>
+.prod{display:flex;flex-direction:column}
+.prod .ph{height:90px;border-radius:8px 8px 0 0;display:flex;align-items:center;justify-content:center;font-family:'Spectral',serif;font-size:26px;color:#fff}
+.prod .bd{padding:14px 16px;flex:1;display:flex;flex-direction:column;gap:8px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Phase to be confirmed · Source: SAP product master + document repository</div>
+          <h1>Product Catalogue</h1>
+          <div class="sub">Searchable catalogue with specifications and linked TDS/MSDS. Pricing visibility and country restrictions to be confirmed with Prakash Chemicals.</div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-outline" href="approved-products.html">Approved for my account</a>
+          <a class="btn btn-gold" href="inquiry.html">Raise Inquiry / RFQ</a>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <a class="active" href="catalogue.html">All products</a>
+        <a href="approved-products.html">Approved / qualified</a>
+        <a href="catalogue.html#related">Related to my purchases</a>
+      </div>
+
+      <div class="card" style="margin-bottom:16px"><div class="card-b" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+        <div class="field" style="margin:0;flex:2;min-width:240px"><label>Search products</label><input class="input" placeholder="Product name, CAS number, application…"></div>
+        <div class="field" style="margin:0"><label>Category</label><select class="select"><option>All categories</option><option>Acids</option><option>Alkalis</option><option>Food ingredients</option><option>Solvents</option><option>Preservatives</option><option>Surfactants</option><option>Plasticizers</option><option>Specialty</option></select></div>
+        <div class="field" style="margin:0"><label>Grade</label><select class="select"><option>All grades</option><option>Technical</option><option>Food</option><option>Pharma</option></select></div>
+        <button class="btn btn-primary" onclick="toast('Search applied (simulated) — 6 products shown for your account.')">Search</button>
+      </div></div>
+
+      <div class="grid3">
+        <div class="card prod">
+          <div class="ph" style="background:linear-gradient(135deg,#143C6B,#1D4E86)">AA</div>
+          <div class="bd">
+            <div><a href="product-detail.html" style="font-weight:600;font-size:14.5px">Acetic Acid Glacial 99.8%</a><div class="mono" style="font-size:10.5px;color:var(--muted)">CAS 64-19-7 · Acids</div></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge b-green">Approved for you</span><span class="badge b-slate">30kg drums · IBC</span></div>
+            <div style="font-size:12px;color:var(--muted)">Food, textile and chemical synthesis applications.</div>
+            <div style="display:flex;gap:8px;margin-top:auto"><a class="btn btn-sm btn-primary" href="product-detail.html">View details</a><a class="btn btn-sm btn-outline" href="inquiry.html">RFQ</a></div>
+          </div>
+        </div>
+        <div class="card prod">
+          <div class="ph" style="background:linear-gradient(135deg,#0C2440,#143C6B)">CS</div>
+          <div class="bd">
+            <div><a href="product-detail.html" style="font-weight:600;font-size:14.5px">Caustic Soda Flakes 98%</a><div class="mono" style="font-size:10.5px;color:var(--muted)">CAS 1310-73-2 · Alkalis</div></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge b-green">Approved for you</span><span class="badge b-slate">25kg bags</span></div>
+            <div style="font-size:12px;color:var(--muted)">Soap, detergents, water treatment, alumina.</div>
+            <div style="display:flex;gap:8px;margin-top:auto"><a class="btn btn-sm btn-primary" href="product-detail.html">View details</a><a class="btn btn-sm btn-outline" href="inquiry.html">RFQ</a></div>
+          </div>
+        </div>
+        <div class="card prod">
+          <div class="ph" style="background:linear-gradient(135deg,#9A6F1E,#D2A94F)">CA</div>
+          <div class="bd">
+            <div><a href="product-detail.html" style="font-weight:600;font-size:14.5px">Citric Acid Monohydrate FG</a><div class="mono" style="font-size:10.5px;color:var(--muted)">CAS 5949-29-1 · Food ingredients</div></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge b-green">Approved for you</span><span class="badge b-slate">25kg bags</span></div>
+            <div style="font-size:12px;color:var(--muted)">Beverages, confectionery, effervescents.</div>
+            <div style="display:flex;gap:8px;margin-top:auto"><a class="btn btn-sm btn-primary" href="product-detail.html">View details</a><a class="btn btn-sm btn-outline" href="inquiry.html">RFQ</a></div>
+          </div>
+        </div>
+        <div class="card prod">
+          <div class="ph" style="background:linear-gradient(135deg,#54637A,#7A8CA5)">SA</div>
+          <div class="bd">
+            <div><a href="product-detail.html" style="font-weight:600;font-size:14.5px">Soda Ash Dense</a><div class="mono" style="font-size:10.5px;color:var(--muted)">CAS 497-19-8 · Alkalis</div></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge b-green">Approved for you</span><span class="badge b-slate">Bulk · jumbo bags</span></div>
+            <div style="font-size:12px;color:var(--muted)">Glass, detergents, chemicals.</div>
+            <div style="display:flex;gap:8px;margin-top:auto"><a class="btn btn-sm btn-primary" href="product-detail.html">View details</a><a class="btn btn-sm btn-outline" href="inquiry.html">RFQ</a></div>
+          </div>
+        </div>
+        <div class="card prod">
+          <div class="ph" style="background:linear-gradient(135deg,#4A4FB5,#7B7FD4)">PA</div>
+          <div class="bd">
+            <div><a href="product-detail.html" style="font-weight:600;font-size:14.5px">Phosphoric Acid 85% FG</a><div class="mono" style="font-size:10.5px;color:var(--muted)">CAS 7664-38-2 · Acids</div></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge b-green">Approved for you</span><span class="badge b-slate">IBC · drums</span></div>
+            <div style="font-size:12px;color:var(--muted)">Beverages, food processing, surface treatment.</div>
+            <div style="display:flex;gap:8px;margin-top:auto"><a class="btn btn-sm btn-primary" href="product-detail.html">View details</a><a class="btn btn-sm btn-outline" href="inquiry.html">RFQ</a></div>
+          </div>
+        </div>
+        <div class="card prod">
+          <div class="ph" style="background:linear-gradient(135deg,#1E7A46,#3FA36C)">HP</div>
+          <div class="bd">
+            <div><a href="product-detail.html" style="font-weight:600;font-size:14.5px">Hydrogen Peroxide 50%</a><div class="mono" style="font-size:10.5px;color:var(--muted)">CAS 7722-84-1 · Specialty</div></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="badge b-green">Approved for you</span><span class="badge b-slate">IBC</span></div>
+            <div style="font-size:12px;color:var(--muted)">Bleaching, disinfection, electronics.</div>
+            <div style="display:flex;gap:8px;margin-top:auto"><a class="btn btn-sm btn-primary" href="product-detail.html">View details</a><a class="btn btn-sm btn-outline" href="inquiry.html">RFQ</a></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Related products -->
+      <div class="card section-gap" id="related">
+        <div class="card-h"><h3>Related to Your Purchases</h3><span class="hint">Based on purchase history, industry segment and curated rules — logic to be confirmed</span></div>
+        <div class="tablewrap"><table class="tbl">
+          <thead><tr><th>Product</th><th>Why suggested</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><a class="rowlink" href="product-detail.html">Sodium Bicarbonate FG</a></td><td>Frequently bought with Citric Acid Monohydrate in F&amp;B segment</td><td><span class="badge b-gold">Qualification requested</span></td><td><a class="btn btn-sm btn-outline" href="sample-request.html">Request sample</a></td></tr>
+            <tr><td><a class="rowlink" href="product-detail.html">Acetic Anhydride</a></td><td>Derivative of your Acetic Acid purchases (subject to regulatory checks)</td><td><span class="badge b-amber">Restricted — inquiry only</span></td><td><a class="btn btn-sm btn-outline" href="inquiry.html">Inquire</a></td></tr>
+            <tr><td><a class="rowlink" href="product-detail.html">Potassium Hydroxide Flakes</a></td><td>Segment pattern: alkali buyers in detergent manufacturing</td><td><span class="badge b-slate">Not yet qualified</span></td><td><a class="btn btn-sm btn-outline" href="inquiry.html">Inquire</a></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="notice n-gold section-gap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+        <span><b>To confirm with Prakash Chemicals:</b> whether the catalogue is first release or a later phase, pricing visibility rules, recommendation logic and country-level product restrictions. No direct order placement in this phase.</span>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('catalogue','Products & Pre-Sales','Product Catalogue');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

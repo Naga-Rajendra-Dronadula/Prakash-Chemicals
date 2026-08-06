@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Document Finder — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Phase 1 Core · Sources: SAP attachments, DMS, QC &amp; certification repositories</div>
+          <h1>Document Finder</h1>
+          <div class="sub">Unified search across shipment documents, TDS, sample CoA, MSDS and PCIPL certifications. Every download is authorized and logged.</div>
+        </div>
+        <div class="actions"><a class="btn btn-primary" href="feedback.html">Request a missing document</a></div>
+      </div>
+
+      <!-- Search panel -->
+      <div class="card" style="margin-bottom:16px"><div class="card-b">
+        <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+          <div class="field" style="margin:0;flex:2;min-width:260px"><label>Search documents</label><input class="input" value="acetic acid" placeholder="Document name, order no., batch, product…"></div>
+          <div class="field" style="margin:0"><label>Category</label><select class="select"><option>All categories</option><option>Shipment documents</option><option>TDS</option><option>MSDS</option><option>CoA (sample &amp; batch)</option><option>PCIPL certifications</option><option>Invoices</option><option>Stuffing reports</option></select></div>
+          <div class="field" style="margin:0"><label>Order</label><select class="select"><option>Any order</option><option>SO-2400187</option><option>SO-2400203</option><option>SO-2400154</option></select></div>
+          <div class="field" style="margin:0"><label>Period</label><select class="select"><option>Any time</option><option>Last 30 days</option><option>Last 12 months</option></select></div>
+          <button class="btn btn-primary" onclick="toast('Search applied (simulated) — 10 documents matched.')">Search</button>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <span style="font-size:11.5px;color:var(--muted);align-self:center">Quick filters:</span>
+          <a class="badge b-navy" href="#">Shipment docs</a>
+          <a class="badge b-green" href="qc-reports.html">CoA</a>
+          <a class="badge b-slate" href="#">MSDS</a>
+          <a class="badge b-gold" href="#">TDS</a>
+          <a class="badge b-indigo" href="#">PCIPL certifications</a>
+          <a class="badge b-amber" href="qc-reports.html">Stuffing reports</a>
+        </div>
+      </div></div>
+
+      <div class="card">
+        <div class="card-h"><h3>Results for “acetic acid” (10)</h3><span class="hint">Sorted by newest</span></div>
+        <div class="tablewrap"><table class="tbl">
+          <thead><tr><th>Document</th><th>Category</th><th>Linked To</th><th>Version / Date</th><th class="num">Size</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>Draft BL — MAEU-882140</b><div style="font-size:11.5px;color:var(--muted)">MV Green Horizon · action required</div></td><td><span class="badge b-red">BL DRAFT</span></td><td class="mono" style="font-size:12px"><a href="order-detail.html">SO-2400187</a></td><td class="mono" style="font-size:12px">v1 · 03 Aug 26</td><td class="num">1.2 MB</td><td><a class="btn btn-sm btn-primary" href="bl-approval.html">Review</a></td></tr>
+            <tr><td><b>CoA — Batch AA-26-0781</b></td><td><span class="badge b-green">COA</span></td><td class="mono" style="font-size:12px"><a href="order-detail.html">SO-2400187</a></td><td class="mono" style="font-size:12px">Final · 24 Jul 26</td><td class="num">210 KB</td><td><a class="btn btn-sm btn-outline" href="qc-reports.html">Download</a></td></tr>
+            <tr><td><b>CoA — Batch AA-26-0782</b></td><td><span class="badge b-green">COA</span></td><td class="mono" style="font-size:12px"><a href="order-detail.html">SO-2400187</a></td><td class="mono" style="font-size:12px">Final · 24 Jul 26</td><td class="num">208 KB</td><td><a class="btn btn-sm btn-outline" href="qc-reports.html">Download</a></td></tr>
+            <tr><td><b>Stuffing Report — MSKU-4812990-1</b></td><td><span class="badge b-amber">STUFFING</span></td><td class="mono" style="font-size:12px"><a href="order-detail.html">SO-2400187</a></td><td class="mono" style="font-size:12px">Final · 25 Jul 26</td><td class="num">3.4 MB</td><td><a class="btn btn-sm btn-outline" href="qc-reports.html">Download</a></td></tr>
+            <tr><td><b>Commercial Invoice INV-90045121</b></td><td><span class="badge b-navy">INVOICE</span></td><td class="mono" style="font-size:12px"><a href="order-detail.html">SO-2400187</a></td><td class="mono" style="font-size:12px">Final · 28 Jul 26</td><td class="num">180 KB</td><td><a class="btn btn-sm btn-outline" href="financials.html">View</a></td></tr>
+            <tr><td><b>MSDS — Acetic Acid Glacial 99.8%</b><div style="font-size:11.5px;color:var(--muted)">EU CLP format · EN/DE/PL</div></td><td><span class="badge b-slate">MSDS</span></td><td class="mono" style="font-size:12px"><a href="product-detail.html">Product</a></td><td class="mono" style="font-size:12px">Rev 4.1 · 12 Mar 26</td><td class="num">640 KB</td><td><a class="btn btn-sm btn-outline" href="#">Download</a></td></tr>
+            <tr><td><b>TDS — Acetic Acid Glacial 99.8%</b></td><td><span class="badge b-gold">TDS</span></td><td class="mono" style="font-size:12px"><a href="product-detail.html">Product</a></td><td class="mono" style="font-size:12px">Rev 2.0 · 05 Jan 26</td><td class="num">310 KB</td><td><a class="btn btn-sm btn-outline" href="#">Download</a></td></tr>
+            <tr><td><b>PCIPL ISO 9001:2015 Certificate</b></td><td><span class="badge b-indigo">CERTIFICATION</span></td><td class="mono" style="font-size:12px">Company</td><td class="mono" style="font-size:12px">Valid to 2027</td><td class="num">420 KB</td><td><a class="btn btn-sm btn-outline" href="#">Download</a></td></tr>
+            <tr><td><b>REACH Registration Statement — Acetic Acid</b></td><td><span class="badge b-indigo">CERTIFICATION</span></td><td class="mono" style="font-size:12px"><a href="product-detail.html">Product</a></td><td class="mono" style="font-size:12px">Current · 2026</td><td class="num">260 KB</td><td><a class="btn btn-sm btn-outline" href="#">Download</a></td></tr>
+            <tr><td><b>Packing List — SO-2400187</b></td><td><span class="badge b-slate">PACKING</span></td><td class="mono" style="font-size:12px"><a href="order-detail.html">SO-2400187</a></td><td class="mono" style="font-size:12px">Final · 25 Jul 26</td><td class="num">95 KB</td><td><a class="btn btn-sm btn-outline" href="#">Download</a></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+
+      <div class="grid2 section-gap">
+        <div class="card">
+          <div class="card-h"><h3>My Download Audit</h3><span class="hint">Last 5 downloads on this account</span></div>
+          <div class="tablewrap"><table class="tbl">
+            <thead><tr><th>Document</th><th>By</th><th>When</th></tr></thead>
+            <tbody>
+              <tr><td>CoA — Batch AA-26-0781</td><td>Anna Kowalski</td><td class="mono" style="font-size:12px">04 Aug 10:22</td></tr>
+              <tr><td>MSDS — Caustic Soda Flakes Rev 4.2</td><td>Jonas Weber</td><td class="mono" style="font-size:12px">01 Aug 16:05</td></tr>
+              <tr><td>Invoice INV-90044987</td><td>Anna Kowalski</td><td class="mono" style="font-size:12px">29 Jul 09:41</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h3>Delivery Guardrail</h3></div>
+          <div class="card-b">
+            <div class="notice n-navy" style="margin-bottom:10px">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6Z"/><path d="m9.5 12 2 2 3.5-3.5"/></svg>
+              <span>Sensitive files are delivered through <b>secure portal links</b> — WhatsApp sends the alert, the download happens here after login and is audited.</span>
+            </div>
+            <div class="notice n-gold">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+              <span><b>To confirm with Prakash Chemicals:</b> repository locations, naming conventions, authorization rules, document categories and retention policy.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('documents','Documents & Quality','Document Finder');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

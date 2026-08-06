@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Updates — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Targeted by customer segment · Published by Prakash Chemicals marketing/product teams</div>
+          <h1>Market Intelligence &amp; Product Updates</h1>
+          <div class="sub">Updates curated for your segments: <span class="badge b-indigo">Chemicals Distribution — Europe</span> <span class="badge b-gold">Food &amp; Beverage</span></div>
+        </div>
+        <div class="actions"><a class="btn btn-outline" href="profile.html">Manage subscription</a></div>
+      </div>
+
+      <div class="grid2" style="grid-template-columns:1.5fr 1fr">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div class="card">
+            <div class="card-b">
+              <div style="display:flex;gap:8px;margin-bottom:8px"><span class="badge b-indigo">MARKET</span><span class="mono" style="font-size:10.5px;color:var(--muted)">01 AUG 2026 · EUROPE</span></div>
+              <h3 style="margin:0 0 8px;font-size:17px"><a href="#">EU REACH update: registration obligations for acetic acid derivatives from January 2027</a></h3>
+              <p style="margin:0;color:var(--muted);font-size:13px">Summary of the upcoming registration changes, what they mean for importers of record, and how Prakash Chemicals documentation (updated MSDS, REACH certificates) will support your compliance. Affected products include Acetic Anhydride and Sodium Acetate…</p>
+              <div style="display:flex;gap:10px;margin-top:12px"><a class="btn btn-sm btn-outline" href="#">Read full update</a><a class="btn btn-sm btn-ghost" href="documents.html">Related documents</a></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-b">
+              <div style="display:flex;gap:8px;margin-bottom:8px"><span class="badge b-gold">PRODUCT</span><span class="mono" style="font-size:10.5px;color:var(--muted)">28 JUL 2026 · FOOD &amp; BEVERAGE</span></div>
+              <h3 style="margin:0 0 8px;font-size:17px"><a href="#">New food-grade citric acid capacity available from Q4 2026</a></h3>
+              <p style="margin:0;color:var(--muted);font-size:13px">Additional FSSC 22000-certified capacity means improved lead times for European F&amp;B customers. Contract customers can lock Q4/Q1 volumes now…</p>
+              <div style="display:flex;gap:10px;margin-top:12px"><a class="btn btn-sm btn-outline" href="#">Read full update</a><a class="btn btn-sm btn-gold" href="inquiry.html">Inquire for Q4 volume</a></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-b">
+              <div style="display:flex;gap:8px;margin-bottom:8px"><span class="badge b-slate">LOGISTICS</span><span class="mono" style="font-size:10.5px;color:var(--muted)">15 JUL 2026 · GLOBAL</span></div>
+              <h3 style="margin:0 0 8px;font-size:17px"><a href="#">Red Sea routing update — transit time impact for Europe-bound shipments</a></h3>
+              <p style="margin:0;color:var(--muted);font-size:13px">Current routing adds 6–9 days versus Suez transit. ETAs shown in <a href="current-orders.html">Current Orders</a> already reflect the adjusted schedules…</p>
+              <div style="margin-top:12px"><a class="btn btn-sm btn-outline" href="#">Read full update</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-h"><h3>Your Subscription</h3></div>
+            <div class="card-b" style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+              <div style="display:flex;justify-content:space-between"><span>Chemicals Distribution — Europe</span><span class="badge b-green">Subscribed</span></div>
+              <div style="display:flex;justify-content:space-between"><span>Food &amp; Beverage</span><span class="badge b-green">Subscribed</span></div>
+              <div style="display:flex;justify-content:space-between"><span>Pharma ingredients</span><span class="badge b-slate">Off</span></div>
+              <div style="display:flex;justify-content:space-between"><span>WhatsApp alert for new updates</span><span class="badge b-wa">On</span></div>
+              <div class="divider"></div>
+              <a class="btn btn-sm btn-outline" href="profile.html" style="align-self:flex-start">Manage in profile</a>
+            </div>
+          </div>
+          <div class="notice n-gold section-gap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+            <span><b>To confirm with Prakash Chemicals:</b> content approval workflow, segment definitions, publishing frequency, opt-out rules and languages. Included in Phase 1 only if the content process stays simple.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('updates','Overview','Market Updates');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>

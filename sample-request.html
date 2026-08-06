@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample Requests — Prakash Chemicals Customer Portal</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/app.js"></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <div class="content">
+
+      <div class="pagehead headrow">
+        <div>
+          <div class="kicker">Phase 1 workflow candidate · Route: portal → C4C ticket → PM → QC</div>
+          <h1>Sample Requests</h1>
+          <div class="sub">Guided sample request with product manager evaluation, QC assignment, status tracking and structured feedback — replacing free-form email chains.</div>
+        </div>
+        <div class="actions"><a class="btn btn-gold" href="#new">New sample request</a></div>
+      </div>
+
+      <!-- Active request tracking -->
+      <div class="card">
+        <div class="card-h"><h3>SR-2400031 — Sodium Benzoate FG · 2 kg</h3><span class="badge b-gold">Awaiting your feedback</span>
+          <div class="right"><a class="btn btn-sm btn-outline" href="collaboration.html">Discuss</a></div></div>
+        <div class="card-b">
+          <div class="grid2" style="grid-template-columns:1.2fr 1fr">
+            <div>
+              <div class="mstone done"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">Request submitted</div><div class="d">10 Jul · via portal · beverage application, 2 kg</div></div></div>
+              <div class="mstone done"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">Product manager evaluation</div><div class="d">12 Jul · approved by PM (Food Ingredients)</div></div></div>
+              <div class="mstone done"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">QC assigned — sample prepared</div><div class="d">17 Jul · batch SB-26-0455 · <a href="qc-reports.html">sample CoA</a></div></div></div>
+              <div class="mstone done"><div class="rail"><div class="dot"></div><div class="bar"></div></div><div class="body"><div class="t">Dispatched &amp; delivered</div><div class="d">29 Jul · DHL 84520114 · WhatsApp alert sent ✓</div></div></div>
+              <div class="mstone now"><div class="rail"><div class="dot"></div></div><div class="body"><div class="t">Your evaluation feedback</div><div class="d">Due 12 Aug — used for qualification decision</div></div></div>
+            </div>
+            <div>
+              <div class="field"><label>Evaluation outcome <span class="req">*</span></label>
+                <select class="select"><option>Select result…</option><option>Approved — meets our specification</option><option>Conditionally approved — minor deviations</option><option>Rejected — does not meet specification</option><option>Need more time / second sample</option></select></div>
+              <div class="field"><label>Feedback notes</label><textarea class="textarea" placeholder="Lab results, sensory notes, application trial outcome…"></textarea></div>
+              <div class="field"><label>Attach lab report</label><input class="input" type="file"></div>
+              <a class="btn btn-primary" href="approved-products.html">Submit feedback</a>
+              <div class="help" style="margin-top:8px">Positive feedback moves this product into your <a href="approved-products.html">qualified list</a>.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid2 section-gap">
+        <!-- New request -->
+        <div class="card" id="new">
+          <div class="card-h"><h3>New Sample Request</h3></div>
+          <div class="card-b">
+            <form action="pending-actions.html" onsubmit="return protoSubmit(this,'Sample request SR-2400032 submitted — the product manager will review it (simulated).')">
+              <div class="formgrid">
+                <div class="field"><label>Product <span class="req">*</span></label>
+                  <select class="select"><option>Sodium Bicarbonate FG</option><option>Sodium Citrate FG</option><option>Potassium Hydroxide Flakes</option><option>Other — specify below</option></select></div>
+                <div class="field"><label>Sample size <span class="req">*</span></label>
+                  <select class="select"><option>500 g</option><option>1 kg</option><option>2 kg</option><option>5 kg</option></select></div>
+                <div class="field"><label>Intended application <span class="req">*</span></label><input class="input" placeholder="e.g., effervescent tablets"></div>
+                <div class="field"><label>Annual potential volume</label><input class="input" placeholder="e.g., 120 MT / year"></div>
+              </div>
+              <div class="field"><label>Specification requirements</label><textarea class="textarea" placeholder="Target spec, grade, certifications needed (REACH, Halal, Kosher, FSSAI)…"></textarea></div>
+              <button class="btn btn-gold" type="submit">Submit request</button>
+            </form>
+          </div>
+        </div>
+
+        <div>
+          <!-- History -->
+          <div class="card">
+            <div class="card-h"><h3>Request History</h3></div>
+            <div class="tablewrap"><table class="tbl">
+              <thead><tr><th>Ref</th><th>Product</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr style="background:#FFFDF6"><td class="mono" style="font-size:12px"><b>SR-2400031</b></td><td>Sodium Benzoate FG</td><td><span class="badge b-gold">Feedback due</span></td></tr>
+                <tr><td class="mono" style="font-size:12px">SR-2400024</td><td>Citric Acid Anhydrous FG</td><td><span class="badge b-green">Qualified</span></td></tr>
+                <tr><td class="mono" style="font-size:12px">SR-2400017</td><td>Potassium Sorbate</td><td><span class="badge b-red">Rejected — spec gap</span></td></tr>
+              </tbody>
+            </table></div>
+          </div>
+
+          <div class="card card-dark section-gap"><div class="card-b">
+            <h3 style="margin:0 0 8px;font-size:14px">Before vs after</h3>
+            <p style="margin:0;color:#9FB2C9;font-size:12.5px"><b style="color:#fff">Before:</b> free-form emails, repeated clarifications, no visibility of who owns the request.<br><br><b style="color:#fff">After:</b> guided form → PM evaluation → QC assignment → dispatch tracking → structured feedback, all visible here and nudged via <a href="whatsapp.html" style="color:var(--gold-dark)">WhatsApp</a>.</p>
+          </div></div>
+
+          <div class="notice n-gold section-gap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2 20h20Z"/><path d="M12 9v5M12 17.5h.01"/></svg>
+            <span><b>To confirm with Prakash Chemicals:</b> mandatory fields, approval chain, sample fulfilment reference, SLA and feedback capture format. Full sample lifecycle may phase into Release 2 if BL approval is chosen as the first workflow.</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="foot"></div>
+    </div>
+  </div>
+</div>
+<script>Shell.init('sample','Products & Pre-Sales','Sample Requests');document.getElementById('foot').innerHTML=Shell.foot();</script>
+</body>
+</html>
